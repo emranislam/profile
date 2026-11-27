@@ -23,7 +23,7 @@ It is separate from the 10takaschool.com site in this repository and is deployed
 
 ## Run it on your computer
 
-Needs **Node.js 22.5 or newer** (it uses Node's built-in SQLite, so there is no database server to install).
+Needs **Node.js 22.13 or newer** (it uses Node's built-in SQLite, so there is no database server to install).
 
 ```sh
 cd freelance-app

@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "description": "A freelance marketplace: clients post jobs, freelancers send proposals, payments are held in escrow per milestone.",
   "type": "module",
-  "engines": { "node": ">=22.5" },
+  "engines": { "node": ">=22.13" },
   "scripts": {
     "build:css": "tailwindcss -i client/src/index.css -o public/app.css --minify",
     "build:js": "esbuild client/src/main.jsx --bundle --minify --format=esm --jsx=automatic --define:process.env.NODE_ENV=\\\"production\\\" --outfile=public/app.js",
