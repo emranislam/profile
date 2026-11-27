@@ -1,0 +1,27 @@
+{
+  "name": "workbridge",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A freelance marketplace: clients post jobs, freelancers send proposals, payments are held in escrow per milestone.",
+  "type": "module",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "build:css": "tailwindcss -i client/src/index.css -o public/app.css --minify",
+    "build:js": "esbuild client/src/main.jsx --bundle --minify --format=esm --jsx=automatic --define:process.env.NODE_ENV=\\\"production\\\" --outfile=public/app.js",
+    "build": "mkdir -p public && cp client/index.html public/index.html && npm run build:css && npm run build:js",
+    "start": "node --no-warnings server/index.js",
+    "dev": "npm run build && node --no-warnings --watch server/index.js",
+    "seed": "node --no-warnings server/seed.js",
+    "test": "node --no-warnings --test test/*.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.2",
+    "lucide-react": "^0.460.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwindcss": "^3.4.17"
+  }
+}
