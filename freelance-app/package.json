@@ -4,7 +4,10 @@
   "version": "1.0.0",
   "description": "A freelance marketplace: clients post jobs, freelancers send proposals, payments are held in escrow per milestone.",
   "type": "module",
-  "engines": { "node": ">=22.13" },
+  "main": "server/index.js",
+  "engines": {
+    "node": ">=22.13"
+  },
   "scripts": {
     "build:css": "tailwindcss -i client/src/index.css -o public/app.css --minify",
     "build:js": "esbuild client/src/main.jsx --bundle --minify --format=esm --jsx=automatic --define:process.env.NODE_ENV=\\\"production\\\" --outfile=public/app.js",
@@ -12,10 +15,15 @@
     "start": "node --no-warnings server/index.js",
     "dev": "npm run build && node --no-warnings --watch server/index.js",
     "seed": "node --no-warnings server/seed.js",
-    "test": "node --no-warnings --test test/*.test.js"
+    "test": "node --no-warnings --test test/*.test.js",
+    "package": "node scripts/package.mjs",
+    "backup": "node --no-warnings server/backup.js create",
+    "restore": "node --no-warnings server/backup.js restore"
   },
   "dependencies": {
-    "express": "^4.21.2"
+    "express": "^4.21.2",
+    "mysql2": "^3.24.6",
+    "nodemailer": "^6.10.1"
   },
   "devDependencies": {
     "esbuild": "^0.24.2",

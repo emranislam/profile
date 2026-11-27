@@ -20,10 +20,12 @@ It is separate from the 10takaschool.com site in this repository and is deployed
 | Reviews | Both sides leave 1–5 star feedback after a contract ends |
 | Notifications | Bell menu for proposals, hires, payments, messages, disputes |
 | Admin panel | Stats and revenue, approve deposits, pay or reject withdrawals, resolve disputes (any split), suspend users, remove jobs |
+| Backups | Encrypted nightly backup by email, one-click download in Admin, restore command; works the same on MySQL and SQLite |
 
 ## Run it on your computer
 
-Needs **Node.js 22.13 or newer** (it uses Node's built-in SQLite, so there is no database server to install).
+Needs **Node.js 22.13 or newer**. Locally it uses Node's built-in SQLite, so there is no database server to install;
+in production set the `DB_*` variables and it uses MySQL / MariaDB instead.
 
 ```sh
 cd freelance-app
@@ -36,16 +38,15 @@ npm start          # http://localhost:3000
 Demo logins after `npm run seed` (password `password123` for all): `client@example.com`, `freelancer@example.com`,
 `admin@example.com`, plus more freelancers (`designer@`, `writer@`, `data@example.com`) and `client2@example.com`.
 
-Tests (14 end-to-end API tests covering the money flow, permissions and the ledger): `npm test`
+Tests (16 end-to-end API tests: money flow, permissions, simultaneous requests, ledger, backup and restore): `npm test`.
+To run them on MySQL/MariaDB: `TEST_DATABASE_URL=mysql://user:pass@localhost/emptydb npm test` (that database is wiped).
 
 ## Put it online
 
-It is one Node.js server plus one SQLite file, so any host that runs Node and has a **persistent disk** works:
-
-- **A VPS** (DigitalOcean, Hetzner, Vultr, a Bangladeshi VPS…): install Node 22, copy the folder, `npm ci && npm run build`,
-  set the environment variables, run `npm start` with a process manager (pm2 or systemd) behind nginx with HTTPS.
-- **Docker** (Railway, Render, Fly.io, any VPS): `docker build -t workbridge .` and run it with a volume mounted at `/app/data`.
-  On Render / Railway, add a persistent disk mounted at `/app/data`.
+- **Hostinger Unlimited / Business web hosting** (Node.js Web App + MySQL): follow [deploy/HOSTINGER-UNLIMITED.md](deploy/HOSTINGER-UNLIMITED.md)
+  (Bangla). Build the upload file with `npm run package` → `workbridge-hostinger.zip`.
+- **A VPS** (Hostinger KVM, DigitalOcean…): one-command setup in [deploy/HOSTINGER.md](deploy/HOSTINGER.md) (`deploy/setup.sh`).
+- **Docker**: `docker build -t workbridge .`, run with a volume at `/app/data` (SQLite) or with `DB_*` variables (MySQL).
 
 Copy `.env.example` and fill it in. Before going live:
 
@@ -53,7 +54,16 @@ Copy `.env.example` and fill it in. Before going live:
 2. Make sure `DEMO_PAYMENTS` is off (it is off by default in production).
 3. Set up at least one way to pay: `MANUAL_PAYMENT_ACCOUNTS` (bKash/Nagad numbers) and/or Stripe keys.
 4. Serve it over HTTPS (login cookies are marked secure in production).
-5. Back up the `data/` folder regularly — it holds every account and every balance.
+5. Turn on backups: `BACKUP_PASSWORD` plus the `SMTP_*` / `BACKUP_EMAIL_TO` settings, then press **Back up now** in Admin.
+
+## Backups
+
+- **Nightly, automatic**: at `BACKUP_HOUR_UTC` (default 21:00 UTC = 3 AM Bangladesh) the server exports every table,
+  gzips and encrypts it (AES-256-GCM with `BACKUP_PASSWORD`) and emails it to `BACKUP_EMAIL_TO`; optionally also saves it
+  to `BACKUP_DIR`. No cron job needed. Status (and any failure) is shown in Admin → Backups.
+- **On demand**: Admin → **Download backup**, or `npm run backup` on the server.
+- **Restore**: into a new, empty database — `npm run restore -- <file>` (with the `DB_*` and `BACKUP_PASSWORD` variables set).
+  It refuses to run on a database that already has data. A backup from SQLite restores into MySQL and the other way round.
 
 ## How money moves
 
@@ -74,9 +84,11 @@ admin. Check local rules on holding customer money before launching.
 
 ```
 server/
-  index.js        start the server
-  app.js          settings (environment variables), security headers, sessions, routes
-  db.js           database tables
+  index.js        start the server (+ nightly backup timer)
+  config.js       settings from environment variables
+  app.js          security headers, sessions, routes
+  db.js           database tables; MySQL and SQLite drivers with one async interface
+  backup.js       backup / encrypt / email / restore (also a command line tool)
   services.js     money movements (fund, release, refund, deposits) and notifications
   routes/         auth, people (profiles, search), jobs (+ proposals, hire), contracts (+ milestones, disputes),
                   messages, wallet (+ Stripe webhook), admin

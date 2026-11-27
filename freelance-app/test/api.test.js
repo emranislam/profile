@@ -2,19 +2,33 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
-import { openDb } from '../server/db.js';
+import { openDb, TABLES } from '../server/db.js';
 import { createApp, loadConfig } from '../server/app.js';
+import { dump, pack, unpack, restore } from '../server/backup.js';
 
+// Runs on SQLite by default. Set TEST_DATABASE_URL=mysql://user:pass@host/db to run on MySQL/MariaDB
+// (that database is wiped first).
+const MYSQL = process.env.TEST_DATABASE_URL;
 let server; let base; let db;
 
+async function freshDb(url) {
+  if (!url) return openDb({ DATABASE_FILE: ':memory:' });
+  const mysql = (await import('mysql2/promise')).default;
+  const c = await mysql.createConnection({ uri: url });
+  await c.query('SET FOREIGN_KEY_CHECKS = 0');
+  for (const t of TABLES) await c.query(`DROP TABLE IF EXISTS ${t}`);
+  await c.end();
+  return openDb({ DATABASE_URL: url });
+}
+
 before(async () => {
-  db = openDb(':memory:');
+  db = await freshDb(MYSQL);
   const config = loadConfig({ ADMIN_EMAIL: 'admin@test.io', ADMIN_PASSWORD: 'adminpass1', PLATFORM_FEE_PERCENT: '10', MANUAL_PAYMENT_ACCOUNTS: 'bKash:01700000000', STRIPE_WEBHOOK_SECRET: 'whsec_test' });
-  server = createApp({ db, config }).listen(0);
+  server = (await createApp({ db, config })).listen(0);
   await new Promise((r) => server.once('listening', r));
   base = `http://127.0.0.1:${server.address().port}/api`;
 });
-after(() => server.close());
+after(async () => { server.close(); await db.close(); });
 
 function agent() {
   let cookie = '';
@@ -29,7 +43,7 @@ function agent() {
     const data = await r.json().catch(() => null);
     return { status: r.status, data };
   };
-  return { get: (u) => call('GET', u), post: (u, b = {}) => call('POST', u, b), put: (u, b) => call('PUT', u, b), del: (u) => call('DELETE', u, {}) };
+  return { cookie: () => cookie, get: (u) => call('GET', u), post: (u, b = {}) => call('POST', u, b), put: (u, b) => call('PUT', u, b), del: (u) => call('DELETE', u, {}) };
 }
 const ok = (r) => { assert.ok(r.status < 300, `${r.status} ${JSON.stringify(r.data)}`); return r.data; };
 
@@ -205,7 +219,7 @@ test('suspended users are logged out and blocked', async () => {
 test('Stripe webhook credits once, only with a valid signature', async () => {
   const me = ok(await client.get('/auth/me')).user;
   const before = ok(await client.get('/wallet')).balance_cents;
-  const pid = db.run("INSERT INTO payments (user_id, provider, amount_cents, external_id) VALUES (?, 'stripe', 3000, 'cs_test_1')", me.id).id;
+  const pid = (await db.run("INSERT INTO payments (user_id, provider, amount_cents, external_id) VALUES (?, 'stripe', 3000, 'cs_test_1')", me.id)).id;
   const body = JSON.stringify({ type: 'checkout.session.completed', data: { object: { id: 'cs_test_1', payment_status: 'paid', amount_total: 3000, metadata: { payment_id: String(pid) } } } });
   const send = (secret) => {
     const t = Math.floor(Date.now() / 1000);
@@ -219,16 +233,79 @@ test('Stripe webhook credits once, only with a valid signature', async () => {
   assert.equal(ok(await client.get('/wallet')).balance_cents, before + 3000);
 });
 
-test('ledger matches balances', () => {
-  for (const u of db.all('SELECT id, balance_cents FROM users')) {
-    const s = db.get('SELECT ifnull(sum(amount_cents), 0) s FROM transactions WHERE user_id = ?', u.id).s;
-    assert.equal(s, u.balance_cents, `user ${u.id}`);
+test('simultaneous clicks cannot pay twice or overspend', async () => {
+  // Client with exactly $100 and two $100 milestones funded at the same moment: only one may succeed.
+  const c2 = agent(); const f2 = agent();
+  ok(await c2.post('/auth/signup', { name: 'Race Client', email: 'race-c@test.io', password: 'password1', role: 'client' }));
+  ok(await f2.post('/auth/signup', { name: 'Race Free', email: 'race-f@test.io', password: 'password1', role: 'freelancer' }));
+  ok(await f2.put('/me/profile', { name: 'Race Free', title: 'Tester' }));
+  const job = ok(await c2.post('/jobs', { title: 'Concurrency test job here', description: 'Checking that money cannot be spent twice when requests arrive together.', category: 'Other', budget_type: 'fixed', budget_min: 200 }));
+  const p = ok(await f2.post(`/jobs/${job.id}/proposals`, { cover_letter: 'I will test this carefully and report every problem I find along the way.', bid: 200 }));
+  const hires = await Promise.all([1, 2, 3].map(() => c2.post(`/proposals/${p.id}/hire`, { milestones: [{ title: 'A', amount: 100 }, { title: 'B', amount: 100 }] })));
+  const refusedOk = (list) => assert.ok(list.every((r) => r.status === 200 || r.status === 409 || r.status === 400), `unexpected: ${list.map((r) => `${r.status} ${r.data?.error}`).join(' | ')}`);
+  assert.equal(hires.filter((r) => r.status === 200).length, 1, 'only one hire');
+  refusedOk(hires);
+  const kid = hires.find((r) => r.status === 200).data.contract_id;
+  ok(await c2.post('/wallet/deposit', { amount: 100, provider: 'demo' }));
+  const [a, b] = ok(await c2.get(`/contracts/${kid}`)).milestones;
+  const funds = await Promise.all([c2.post(`/milestones/${a.id}/fund`), c2.post(`/milestones/${b.id}/fund`), c2.post(`/milestones/${a.id}/fund`)]);
+  assert.equal(funds.filter((r) => r.status === 200).length, 1, 'only one fund');
+  refusedOk(funds);
+  assert.equal(ok(await c2.get('/wallet')).balance_cents, 0);
+  const funded = ok(await c2.get(`/contracts/${kid}`)).milestones.find((m) => m.status === 'funded');
+  const rel = await Promise.all([1, 2, 3, 4].map(() => c2.post(`/milestones/${funded.id}/release`)));
+  assert.equal(rel.filter((r) => r.status === 200).length, 1, 'only one release');
+  refusedOk(rel);
+  assert.equal(ok(await f2.get('/wallet')).balance_cents, 9000);
+});
+
+test('ledger matches balances', async () => {
+  for (const u of await db.all('SELECT id, balance_cents FROM users')) {
+    const s = (await db.get('SELECT ifnull(sum(amount_cents), 0) s FROM transactions WHERE user_id = ?', u.id)).s;
+    assert.equal(Number(s), Number(u.balance_cents), `user ${u.id}`);
   }
   // Money in = wallets + escrow + fees + paid out
-  const deposits = db.get("SELECT sum(amount_cents) s FROM transactions WHERE type = 'deposit'").s;
-  const wallets = db.get('SELECT sum(balance_cents) s FROM users').s;
-  const escrow = db.get("SELECT ifnull(sum(amount_cents), 0) s FROM milestones WHERE status IN ('funded','submitted','disputed')").s;
-  const fees = db.get("SELECT sum(amount_cents) s FROM transactions WHERE type = 'platform_fee'").s;
-  const out = db.get("SELECT ifnull(sum(amount_cents), 0) s FROM withdrawals WHERE status = 'paid'").s;
+  const one = async (sql) => Number((await db.get(sql)).s);
+  const deposits = await one("SELECT sum(amount_cents) s FROM transactions WHERE type = 'deposit'");
+  const wallets = await one('SELECT sum(balance_cents) s FROM users');
+  const escrow = await one("SELECT ifnull(sum(amount_cents), 0) s FROM milestones WHERE status IN ('funded','submitted','disputed')");
+  const fees = await one("SELECT sum(amount_cents) s FROM transactions WHERE type = 'platform_fee'");
+  const out = await one("SELECT ifnull(sum(amount_cents), 0) s FROM withdrawals WHERE status = 'paid'");
   assert.equal(deposits, wallets + escrow + fees + out);
+});
+
+test('admin backup download, encrypted backup and full restore', async () => {
+  const r = await fetch(`${base}/admin/backup`, { headers: { Cookie: admin.cookie() } });
+  assert.equal(r.status, 200);
+  const downloaded = unpack(Buffer.from(await r.arrayBuffer()));
+  assert.ok(downloaded.tables.users.length >= 5);
+  assert.equal((await client.get('/admin/backup')).status, 403);
+
+  const data = await dump(db);
+  const enc = pack(data, 'secret-pass');
+  assert.throws(() => unpack(enc.buffer), /encrypted/);
+  assert.throws(() => unpack(enc.buffer, 'wrong'), /Wrong BACKUP_PASSWORD/);
+  const back = unpack(enc.buffer, 'secret-pass');
+
+  // Restore into a brand-new empty database (SQLite here) and check nothing was lost.
+  const target = await openDb({ DATABASE_FILE: ':memory:' });
+  const rows = await restore(target, back);
+  assert.ok(rows > 50);
+  await assert.rejects(restore(target, back), /not empty/);
+  for (const t of ['users', 'transactions', 'milestones', 'messages', 'reviews']) {
+    const a = (await db.get(`SELECT count(*) n FROM ${t}`)).n;
+    const b = (await target.get(`SELECT count(*) n FROM ${t}`)).n;
+    assert.equal(Number(b), Number(a), t);
+  }
+  const sum = async (d) => Number((await d.get('SELECT sum(balance_cents) s FROM users')).s);
+  assert.equal(await sum(target), await sum(db));
+  // The restored site works: an old password still logs in.
+  const app2 = (await createApp({ db: target, config: loadConfig({}) })).listen(0);
+  await new Promise((res) => app2.once('listening', res));
+  const lr = await fetch(`http://127.0.0.1:${app2.address().port}/api/auth/login`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: 'cora@test.io', password: 'password1' }),
+  });
+  assert.equal(lr.status, 200);
+  app2.close();
+  await target.close();
 });

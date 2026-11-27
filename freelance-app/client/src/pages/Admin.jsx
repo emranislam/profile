@@ -15,7 +15,7 @@ export default function Admin() {
         ['overview', 'Overview'], ['payments', `Deposits${count(s?.pending_payments)}`], ['withdrawals', `Withdrawals${count(s?.pending_withdrawals)}`],
         ['disputes', `Disputes${count(s?.open_disputes)}`], ['users', 'Users'], ['jobs', 'Jobs'], ['revenue', 'Revenue'],
       ]} />
-      {tab === 'overview' && <Loadable q={stats}>{(d) => <Overview s={d} />}</Loadable>}
+      {tab === 'overview' && <Loadable q={stats}>{(d) => <><Overview s={d} /><Backups s={d} onChange={stats.reload} /></>}</Loadable>}
       {tab === 'payments' && <Payments onChange={stats.reload} />}
       {tab === 'withdrawals' && <Withdrawals onChange={stats.reload} />}
       {tab === 'disputes' && <Disputes onChange={stats.reload} />}
@@ -38,6 +38,38 @@ function Overview({ s }) {
         <div key={l} className="card p-5"><p className="text-sm text-slate-500">{l}</p><p className="mt-1 text-2xl font-bold">{v}</p>{sub && <p className="text-xs text-slate-500">{sub}</p>}</div>
       ))}
     </div>
+  );
+}
+
+function Backups({ s, onChange }) {
+  const [run, busy] = useAction();
+  const b = s.backup;
+  const last = s.last_backup;
+  const auto = b.email || b.folder;
+  return (
+    <section className="card mt-6 p-6">
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h2 className="text-lg font-bold">Backups</h2>
+          <p className="mt-1 text-sm text-slate-600">
+            Database: <b>{b.database === 'mysql' ? 'MySQL' : 'SQLite'}</b> ·
+            Automatic nightly backup: <b className={auto ? 'text-brand-700' : 'text-red-600'}>{auto ? `on (${[b.email && 'email', b.folder && 'folder'].filter(Boolean).join(' + ')})` : 'off'}</b> ·
+            Encryption: <b className={b.encrypted ? 'text-brand-700' : 'text-amber-600'}>{b.encrypted ? 'on' : 'off'}</b>
+          </p>
+          <p className="mt-1 text-sm">
+            {last ? (last.ok
+              ? <span className="text-slate-600">Last automatic backup: {date(last.at)} ({last.done?.join(', ')})</span>
+              : <span className="font-medium text-red-600">Last backup FAILED on {date(last.at)}: {last.error}</span>)
+              : <span className="text-slate-500">No automatic backup has run yet.</span>}
+          </p>
+          {!auto && <p className="mt-2 text-xs text-slate-500">Turn on nightly email backups with the SMTP_* and BACKUP_EMAIL_TO settings (see the deploy guide).</p>}
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <a className="btn-primary btn-sm" href="/api/admin/backup">Download backup</a>
+          {auto && <button className="btn-secondary btn-sm" disabled={busy} onClick={() => run(() => api.post('/admin/backup/run'), 'Backup done.').then(onChange)}>Back up now</button>}
+        </div>
+      </div>
+    </section>
   );
 }
 

@@ -1,3 +1,4 @@
+import { now } from '../db.js';
 import { CATEGORIES, h, fail, str, oneOf, hashPassword, checkPassword, newToken, selfUser, requireUser } from '../lib.js';
 
 const SESSION_DAYS = 30;
@@ -14,15 +15,15 @@ function limit(req, max = 20, windowMs = 15 * 60 * 1000) {
 }
 
 export default function authRoutes(api, { db, config }) {
-  function startSession(res, userId) {
+  async function startSession(res, userId) {
     const token = newToken();
-    db.run(`INSERT INTO sessions (token, user_id, expires_at) VALUES (?, ?, datetime('now', '+${SESSION_DAYS} days'))`, token, userId);
+    await db.run('INSERT INTO sessions (token, user_id, expires_at) VALUES (?, ?, ?)', token, userId, now(SESSION_DAYS * 86400));
     res.cookie('sid', token, {
       httpOnly: true, sameSite: 'lax', secure: config.secureCookies, maxAge: SESSION_DAYS * 864e5, path: '/',
     });
   }
 
-  api.post('/auth/signup', h((req, res) => {
+  api.post('/auth/signup', h(async (req, res) => {
     limit(req);
     const name = str(req.body.name, 'Name', { min: 2, max: 80 });
     const email = str(req.body.email, 'Email', { max: 200 }).toLowerCase();
@@ -31,52 +32,52 @@ export default function authRoutes(api, { db, config }) {
     if (password.length < 8) fail(400, 'Password must be at least 8 characters.');
     if (password.length > 200) fail(400, 'Password is too long.');
     const role = oneOf(req.body.role, 'Account type', ['client', 'freelancer']);
-    if (db.get('SELECT id FROM users WHERE email = ?', email)) fail(409, 'An account with this email already exists.');
-    const { id } = db.run('INSERT INTO users (email, password_hash, name, role) VALUES (?, ?, ?, ?)', email, hashPassword(password), name, role);
-    startSession(res, id);
-    return { user: selfUser(db.get('SELECT * FROM users WHERE id = ?', id)) };
+    if (await db.get('SELECT id FROM users WHERE email = ?', email)) fail(409, 'An account with this email already exists.');
+    const { id } = await db.run('INSERT INTO users (email, password_hash, name, role) VALUES (?, ?, ?, ?)', email, hashPassword(password), name, role);
+    await startSession(res, id);
+    return { user: selfUser(await db.get('SELECT * FROM users WHERE id = ?', id)) };
   }));
 
-  api.post('/auth/login', h((req, res) => {
+  api.post('/auth/login', h(async (req, res) => {
     limit(req);
     const email = str(req.body.email, 'Email').toLowerCase();
-    const user = db.get('SELECT * FROM users WHERE email = ?', email);
+    const user = await db.get('SELECT * FROM users WHERE email = ?', email);
     if (!user || !checkPassword(String(req.body.password || ''), user.password_hash)) fail(401, 'Wrong email or password.');
     if (user.status !== 'active') fail(403, 'This account is suspended. Please contact support.');
-    startSession(res, user.id);
+    await startSession(res, user.id);
     return { user: selfUser(user) };
   }));
 
-  api.post('/auth/logout', h((req, res) => {
-    if (req.sessionToken) db.run('DELETE FROM sessions WHERE token = ?', req.sessionToken);
+  api.post('/auth/logout', h(async (req, res) => {
+    if (req.sessionToken) await db.run('DELETE FROM sessions WHERE token = ?', req.sessionToken);
     res.clearCookie('sid', { path: '/' });
     return { ok: true };
   }));
 
-  api.get('/auth/me', h((req) => {
+  api.get('/auth/me', h(async (req) => {
     if (!req.user) return { user: null };
     const u = req.user;
-    const unreadNotifications = db.get('SELECT count(*) n FROM notifications WHERE user_id = ? AND is_read = 0', u.id).n;
-    const unreadMessages = db.get(
+    const unreadNotifications = (await db.get('SELECT count(*) n FROM notifications WHERE user_id = ? AND is_read = 0', u.id)).n;
+    const unreadMessages = (await db.get(
       `SELECT count(*) n FROM messages m JOIN conversations c ON c.id = m.conversation_id
        LEFT JOIN conversation_reads r ON r.conversation_id = c.id AND r.user_id = ?
        WHERE (c.client_id = ? OR c.freelancer_id = ?) AND m.sender_id != ? AND m.id > ifnull(r.last_read_id, 0)`,
       u.id, u.id, u.id, u.id,
-    ).n;
+    )).n;
     return { user: selfUser(u), unreadNotifications, unreadMessages };
   }));
 
-  api.put('/auth/password', h((req) => {
+  api.put('/auth/password', h(async (req) => {
     const u = requireUser(req);
     if (!checkPassword(String(req.body.current || ''), u.password_hash)) fail(400, 'Current password is wrong.');
     const pw = String(req.body.password || '');
     if (pw.length < 8) fail(400, 'New password must be at least 8 characters.');
-    db.run('UPDATE users SET password_hash = ? WHERE id = ?', hashPassword(pw), u.id);
-    db.run('DELETE FROM sessions WHERE user_id = ? AND token != ?', u.id, req.sessionToken);
+    await db.run('UPDATE users SET password_hash = ? WHERE id = ?', hashPassword(pw), u.id);
+    await db.run('DELETE FROM sessions WHERE user_id = ? AND token != ?', u.id, req.sessionToken);
     return { ok: true };
   }));
 
-  api.get('/meta', h(() => ({
+  api.get('/meta', h(async () => ({
     siteName: config.siteName,
     categories: CATEGORIES,
     feePercent: config.feePercent,

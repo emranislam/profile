@@ -3,6 +3,8 @@ import path from 'node:path';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { HttpError, hashPassword } from './lib.js';
+import { now } from './db.js';
+import { loadConfig } from './config.js';
 import { makeServices } from './services.js';
 import authRoutes from './routes/auth.js';
 import peopleRoutes from './routes/people.js';
@@ -14,34 +16,15 @@ import adminRoutes from './routes/admin.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
-export function loadConfig(env = process.env) {
-  return {
-    siteName: env.SITE_NAME || 'WorkBridge',
-    baseUrl: (env.BASE_URL || `http://localhost:${env.PORT || 3000}`).replace(/\/$/, ''),
-    feePercent: Number(env.PLATFORM_FEE_PERCENT ?? 10),
-    minWithdrawalCents: Math.round(Number(env.MIN_WITHDRAWAL ?? 10) * 100),
-    // Demo deposits add money instantly with no real payment — for testing only. Off when NODE_ENV=production unless forced.
-    demoPayments: env.DEMO_PAYMENTS ? env.DEMO_PAYMENTS === 'true' : env.NODE_ENV !== 'production',
-    stripeSecretKey: env.STRIPE_SECRET_KEY || '',
-    stripeWebhookSecret: env.STRIPE_WEBHOOK_SECRET || '',
-    // "Send money" accounts shown to users for manual deposits (bKash, Nagad, bank...). Format: "bKash:01XXXXXXXXX;Nagad:01XXXXXXXXX"
-    manualAccounts: (env.MANUAL_PAYMENT_ACCOUNTS || '')
-      .split(';').map((s) => s.trim()).filter(Boolean)
-      .map((s) => { const i = s.indexOf(':'); return { method: s.slice(0, i).trim(), account: s.slice(i + 1).trim() }; })
-      .filter((a) => a.method && a.account),
-    adminEmail: env.ADMIN_EMAIL || '',
-    adminPassword: env.ADMIN_PASSWORD || '',
-    secureCookies: env.NODE_ENV === 'production',
-  };
-}
+export { loadConfig };
 
-export function createApp({ db, config }) {
+export async function createApp({ db, config }) {
   const svc = makeServices(db, config);
   const ctx = { db, config, svc };
 
   // First admin account from environment variables.
-  if (config.adminEmail && config.adminPassword && !db.get('SELECT id FROM users WHERE email = ?', config.adminEmail)) {
-    db.run("INSERT INTO users (email, password_hash, name, role) VALUES (?, ?, 'Administrator', 'admin')",
+  if (config.adminEmail && config.adminPassword && !(await db.get('SELECT id FROM users WHERE email = ?', config.adminEmail))) {
+    await db.run("INSERT INTO users (email, password_hash, name, role) VALUES (?, ?, 'Administrator', 'admin')",
       config.adminEmail, hashPassword(config.adminPassword));
   }
 
@@ -62,18 +45,22 @@ export function createApp({ db, config }) {
   app.use(express.json({ limit: '200kb' }));
 
   // Session from cookie.
-  app.use((req, res, next) => {
-    const m = /(?:^|;\s*)sid=([^;]+)/.exec(req.headers.cookie || '');
-    req.user = null;
-    if (m) {
-      const row = db.get(
-        "SELECT u.* FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ? AND s.expires_at > datetime('now')",
-        decodeURIComponent(m[1]),
-      );
-      if (row && row.status === 'active') req.user = row;
-      req.sessionToken = decodeURIComponent(m[1]);
+  app.use(async (req, res, next) => {
+    try {
+      const m = /(?:^|;\s*)sid=([^;]+)/.exec(req.headers.cookie || '');
+      req.user = null;
+      if (m && req.path.startsWith('/api/')) {
+        const token = decodeURIComponent(m[1]).slice(0, 64);
+        const row = await db.get(
+          'SELECT u.* FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ? AND s.expires_at > ?', token, now(),
+        );
+        if (row && row.status === 'active') req.user = row;
+        req.sessionToken = token;
+      }
+      next();
+    } catch (e) {
+      next(e);
     }
-    next();
   });
 
   // CSRF protection: state-changing API calls must be JSON (a cross-site form cannot send that without CORS approval).
