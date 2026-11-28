@@ -118,18 +118,6 @@ const CV_CREDENTIALS = {
       type: 'Mathematics Textbook (Bengali)'
     }
   ],
-  referees: [
-    {
-      name: 'Dr. Abdul Halim Bhuiyan',
-      role: 'Professor, Department of Mathematics, BUET',
-      contact: 'ahalim@math.buet.ac.bd'
-    },
-    {
-      name: 'Lt Col Ferdous-Ur-Rahman Khan',
-      role: 'Ex-Principal, Ghatail Cantonment Public School & College | Deputy Project Director, e-Passport',
-      contact: '+880 1678 017042'
-    }
-  ]
 };
 
 const HSC_BV_PAPERS = {
