@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python for Researchers: 100 Ready-to-Use Scripts — Download the 100 Scripts</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+         margin: 0; padding: 16px; color: #1a1a1a; background: #fff;
+         line-height: 1.45; }
+  main { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 1.55rem; margin: 8px 0 4px; }
+  h2 { font-size: 1.15rem; margin: 26px 0 8px; }
+  .byline { color: #555; margin: 0 0 6px; }
+  .intro { margin: 6px 0 14px; }
+  .btn { display: inline-block; padding: 12px 18px; border-radius: 8px;
+         text-decoration: none; font-weight: 600; font-size: 1rem; }
+  .big { display: block; text-align: center; background: #1a7f37;
+         color: #fff; padding: 16px; font-size: 1.1rem; }
+  .script { border: 1px solid #ddd; border-radius: 10px; padding: 12px;
+            margin: 10px 0; }
+  .script:target { border-color: #1a7f37; background: #f0fff4;
+                   box-shadow: 0 0 0 2px #1a7f37 inset; }
+  .s-title { font-weight: 600; margin-bottom: 10px; }
+  .s-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+  .s-btns .btn { flex: 1 1 140px; text-align: center; }
+  .view { background: #eef2f5; color: #1a1a1a; border: 1px solid #ccc; }
+  .dl { background: #1a7f37; color: #fff; }
+  footer { color: #555; font-size: .9rem; margin: 28px 0 8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Python for Researchers: 100 Ready-to-Use Scripts</h1>
+  <p class="byline">Emran Islam</p>
+  <p class="intro">All 100 scripts from the book, free to download.
+  View the code in your browser, or download the .py file and run it.</p>
+  <a class="btn big" href="https://github.com/emranislam/python-for-researchers/archive/refs/heads/main.zip">Download all 100 scripts (ZIP)</a>
+    <section>
+      <h2>Chapter 5. Reading, Cleaning and Organising Data</h2>
+      <div class="script" id="script-01">
+        <div class="s-title">Script 01 — Read a Data File and Take a First Look</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-05/script-01-read-a-data-file-and-take-a-first-look.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-05/script-01-read-a-data-file-and-take-a-first-look.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-02">
+        <div class="s-title">Script 02 — Find and Report Missing Values</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-05/script-02-find-and-report-missing-values.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-05/script-02-find-and-report-missing-values.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-03">
+        <div class="s-title">Script 03 — Fill or Drop Missing Values</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-05/script-03-fill-or-drop-missing-values.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-05/script-03-fill-or-drop-missing-values.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-04">
+        <div class="s-title">Script 04 — Find and Remove Duplicate Rows</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-05/script-04-find-and-remove-duplicate-rows.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-05/script-04-find-and-remove-duplicate-rows.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-05">
+        <div class="s-title">Script 05 — Fix Column Names and Data Types</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-05/script-05-fix-column-names-and-data-types.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-05/script-05-fix-column-names-and-data-types.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-06">
+        <div class="s-title">Script 06 — Detect Outliers with Two Methods</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-05/script-06-detect-outliers-with-two-methods.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-05/script-06-detect-outliers-with-two-methods.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-07">
+        <div class="s-title">Script 07 — Merge Two Data Files on a Shared Key</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-05/script-07-merge-two-data-files-on-a-shared-key.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-05/script-07-merge-two-data-files-on-a-shared-key.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-08">
+        <div class="s-title">Script 08 — Reshape Data Between Wide and Long Form</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-05/script-08-reshape-data-between-wide-and-long-form.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-05/script-08-reshape-data-between-wide-and-long-form.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-09">
+        <div class="s-title">Script 09 — Combine Many Files from a Folder into One Table</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-05/script-09-combine-many-files-from-a-folder-into-one-table.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-05/script-09-combine-many-files-from-a-folder-into-one-table.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-10">
+        <div class="s-title">Script 10 — Recode Categories and Create New Variables</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-05/script-10-recode-categories-and-create-new-variables.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-05/script-10-recode-categories-and-create-new-variables.py" download>Download .py</a>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>Chapter 6. Exploring and Summarising Data</h2>
+      <div class="script" id="script-11">
+        <div class="s-title">Script 11 — Make a Descriptive Statistics Table</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-06/script-11-make-a-descriptive-statistics-table.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-06/script-11-make-a-descriptive-statistics-table.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-12">
+        <div class="s-title">Script 12 — Summarise a Variable by Group</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-06/script-12-summarise-a-variable-by-group.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-06/script-12-summarise-a-variable-by-group.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-13">
+        <div class="s-title">Script 13 — Frequency Tables and Cross-Tabulation</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-06/script-13-frequency-tables-and-cross-tabulation.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-06/script-13-frequency-tables-and-cross-tabulation.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-14">
+        <div class="s-title">Script 14 — Correlation Matrix with p-Values</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-06/script-14-correlation-matrix-with-p-values.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-06/script-14-correlation-matrix-with-p-values.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-15">
+        <div class="s-title">Script 15 — Check Whether Data Look Normal</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-06/script-15-check-whether-data-look-normal.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-06/script-15-check-whether-data-look-normal.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-16">
+        <div class="s-title">Script 16 — Confidence Intervals for a Mean and a Proportion</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-06/script-16-confidence-intervals-for-a-mean-and-a-proportion.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-06/script-16-confidence-intervals-for-a-mean-and-a-proportion.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-17">
+        <div class="s-title">Script 17 — Bootstrap Confidence Interval for Any Statistic</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-06/script-17-bootstrap-confidence-interval-for-any-statistic.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-06/script-17-bootstrap-confidence-interval-for-any-statistic.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-18">
+        <div class="s-title">Script 18 — Effect Sizes for Comparing Two Groups</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-06/script-18-effect-sizes-for-comparing-two-groups.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-06/script-18-effect-sizes-for-comparing-two-groups.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-19">
+        <div class="s-title">Script 19 — Write a Quick Data Profile Report</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-06/script-19-write-a-quick-data-profile-report.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-06/script-19-write-a-quick-data-profile-report.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-20">
+        <div class="s-title">Script 20 — Build &quot;Table 1&quot; for a Paper</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-06/script-20-build-table-1-for-a-paper.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-06/script-20-build-table-1-for-a-paper.py" download>Download .py</a>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>Chapter 7. Plots for Papers</h2>
+      <div class="script" id="script-21">
+        <div class="s-title">Script 21 — Line Plot with an Error Band, Ready for a Paper</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-07/script-21-line-plot-with-an-error-band-ready-for-a-paper.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-07/script-21-line-plot-with-an-error-band-ready-for-a-paper.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-22">
+        <div class="s-title">Script 22 — Scatter Plot with a Fitted Line and r</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-07/script-22-scatter-plot-with-a-fitted-line-and-r.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-07/script-22-scatter-plot-with-a-fitted-line-and-r.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-23">
+        <div class="s-title">Script 23 — Histogram with a Smooth Density Curve</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-07/script-23-histogram-with-a-smooth-density-curve.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-07/script-23-histogram-with-a-smooth-density-curve.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-24">
+        <div class="s-title">Script 24 — Box Plot with Every Data Point Shown</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-07/script-24-box-plot-with-every-data-point-shown.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-07/script-24-box-plot-with-every-data-point-shown.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-25">
+        <div class="s-title">Script 25 — Bar Chart with 95% Confidence Interval Error Bars</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-07/script-25-bar-chart-with-95-confidence-interval-error-bars.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-07/script-25-bar-chart-with-95-confidence-interval-error-bars.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-26">
+        <div class="s-title">Script 26 — A Multi-Panel Figure with (a), (b), (c), (d) Labels</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-07/script-26-a-multi-panel-figure-with-a-b-c-d-labels.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-07/script-26-a-multi-panel-figure-with-a-b-c-d-labels.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-27">
+        <div class="s-title">Script 27 — Heatmap of a Correlation Matrix</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-07/script-27-heatmap-of-a-correlation-matrix.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-07/script-27-heatmap-of-a-correlation-matrix.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-28">
+        <div class="s-title">Script 28 — Log-Scale Plot: Magnitude-Frequency of Earthquakes</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-07/script-28-log-scale-plot-magnitude-frequency-of-earthquakes.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-07/script-28-log-scale-plot-magnitude-frequency-of-earthquakes.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-29">
+        <div class="s-title">Script 29 — Contour Plot of a Function of Two Variables</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-07/script-29-contour-plot-of-a-function-of-two-variables.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-07/script-29-contour-plot-of-a-function-of-two-variables.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-30">
+        <div class="s-title">Script 30 — Map-Style Plot of Points by Longitude and Latitude</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-07/script-30-map-style-plot-of-points-by-longitude-and-latitude.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-07/script-30-map-style-plot-of-points-by-longitude-and-latitude.py" download>Download .py</a>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>Chapter 8. Statistical Tests</h2>
+      <div class="script" id="script-31">
+        <div class="s-title">Script 31 — Two-Sample t-Test with a Ready-to-Use Report</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-08/script-31-two-sample-t-test-with-a-ready-to-use-report.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-08/script-31-two-sample-t-test-with-a-ready-to-use-report.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-32">
+        <div class="s-title">Script 32 — Paired t-Test for Before-and-After Data</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-08/script-32-paired-t-test-for-before-and-after-data.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-08/script-32-paired-t-test-for-before-and-after-data.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-33">
+        <div class="s-title">Script 33 — Non-Parametric Tests: Mann-Whitney and Wilcoxon</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-08/script-33-non-parametric-tests-mann-whitney-and-wilcoxon.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-08/script-33-non-parametric-tests-mann-whitney-and-wilcoxon.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-34">
+        <div class="s-title">Script 34 — One-Way ANOVA with Tukey&#x27;s Post-Hoc Test</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-08/script-34-one-way-anova-with-tukeys-post-hoc-test.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-08/script-34-one-way-anova-with-tukeys-post-hoc-test.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-35">
+        <div class="s-title">Script 35 — Kruskal-Wallis Test with Pairwise Comparisons</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-08/script-35-kruskal-wallis-test-with-pairwise-comparisons.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-08/script-35-kruskal-wallis-test-with-pairwise-comparisons.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-36">
+        <div class="s-title">Script 36 — Chi-Square Test of Independence and Cramer&#x27;s V</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-08/script-36-chi-square-test-of-independence-and-cramers-v.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-08/script-36-chi-square-test-of-independence-and-cramers-v.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-37">
+        <div class="s-title">Script 37 — Two-Way ANOVA with an Interaction</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-08/script-37-two-way-anova-with-an-interaction.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-08/script-37-two-way-anova-with-an-interaction.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-38">
+        <div class="s-title">Script 38 — Correct p-Values for Multiple Testing</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-08/script-38-correct-p-values-for-multiple-testing.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-08/script-38-correct-p-values-for-multiple-testing.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-39">
+        <div class="s-title">Script 39 — Power Analysis: How Many Participants Do I Need?</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-08/script-39-power-analysis-how-many-participants-do-i-need.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-08/script-39-power-analysis-how-many-participants-do-i-need.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-40">
+        <div class="s-title">Script 40 — Permutation Test for a Difference in Means</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-08/script-40-permutation-test-for-a-difference-in-means.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-08/script-40-permutation-test-for-a-difference-in-means.py" download>Download .py</a>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>Chapter 9. Regression and Modelling</h2>
+      <div class="script" id="script-41">
+        <div class="s-title">Script 41 — Simple Linear Regression with the Numbers You Report</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-09/script-41-simple-linear-regression-with-the-numbers-you-report.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-09/script-41-simple-linear-regression-with-the-numbers-you-report.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-42">
+        <div class="s-title">Script 42 — Multiple Regression with a Categorical Variable</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-09/script-42-multiple-regression-with-a-categorical-variable.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-09/script-42-multiple-regression-with-a-categorical-variable.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-43">
+        <div class="s-title">Script 43 — Regression Diagnostics: Plots and Tests</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-09/script-43-regression-diagnostics-plots-and-tests.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-09/script-43-regression-diagnostics-plots-and-tests.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-44">
+        <div class="s-title">Script 44 — Logistic Regression with Odds Ratios</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-09/script-44-logistic-regression-with-odds-ratios.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-09/script-44-logistic-regression-with-odds-ratios.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-45">
+        <div class="s-title">Script 45 — Polynomial Regression: Choose the Degree Carefully</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-09/script-45-polynomial-regression-choose-the-degree-carefully.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-09/script-45-polynomial-regression-choose-the-degree-carefully.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-46">
+        <div class="s-title">Script 46 — Fit Any Curve to Data with curve_fit</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-09/script-46-fit-any-curve-to-data-with-curve-fit.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-09/script-46-fit-any-curve-to-data-with-curve-fit.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-47">
+        <div class="s-title">Script 47 — Poisson Regression for Count Data</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-09/script-47-poisson-regression-for-count-data.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-09/script-47-poisson-regression-for-count-data.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-48">
+        <div class="s-title">Script 48 — Robust Regression When Outliers Pull the Line</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-09/script-48-robust-regression-when-outliers-pull-the-line.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-09/script-48-robust-regression-when-outliers-pull-the-line.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-49">
+        <div class="s-title">Script 49 — Mixed-Effects Model for Grouped Data</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-09/script-49-mixed-effects-model-for-grouped-data.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-09/script-49-mixed-effects-model-for-grouped-data.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-50">
+        <div class="s-title">Script 50 — Compare Models with AIC, BIC and a Likelihood Test</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-09/script-50-compare-models-with-aic-bic-and-a-likelihood-test.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-09/script-50-compare-models-with-aic-bic-and-a-likelihood-test.py" download>Download .py</a>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>Chapter 10. Machine Learning Basics</h2>
+      <div class="script" id="script-51">
+        <div class="s-title">Script 51 — Train-Test Split and a Baseline to Beat</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-10/script-51-train-test-split-and-a-baseline-to-beat.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-10/script-51-train-test-split-and-a-baseline-to-beat.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-52">
+        <div class="s-title">Script 52 — Confusion Matrix and Classification Report</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-10/script-52-confusion-matrix-and-classification-report.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-10/script-52-confusion-matrix-and-classification-report.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-53">
+        <div class="s-title">Script 53 — Cross-Validation with a Pipeline (No Leakage)</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-10/script-53-cross-validation-with-a-pipeline-no-leakage.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-10/script-53-cross-validation-with-a-pipeline-no-leakage.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-54">
+        <div class="s-title">Script 54 — Tune Hyperparameters with a Grid Search</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-10/script-54-tune-hyperparameters-with-a-grid-search.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-10/script-54-tune-hyperparameters-with-a-grid-search.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-55">
+        <div class="s-title">Script 55 — Random Forest and Which Features Matter</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-10/script-55-random-forest-and-which-features-matter.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-10/script-55-random-forest-and-which-features-matter.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-56">
+        <div class="s-title">Script 56 — ROC and Precision-Recall Curves</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-10/script-56-roc-and-precision-recall-curves.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-10/script-56-roc-and-precision-recall-curves.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-57">
+        <div class="s-title">Script 57 — Compare Regression Models by Cross-Validation</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-10/script-57-compare-regression-models-by-cross-validation.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-10/script-57-compare-regression-models-by-cross-validation.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-58">
+        <div class="s-title">Script 58 — k-Means Clustering and Choosing k</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-10/script-58-k-means-clustering-and-choosing-k.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-10/script-58-k-means-clustering-and-choosing-k.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-59">
+        <div class="s-title">Script 59 — Principal Component Analysis (PCA)</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-10/script-59-principal-component-analysis-pca.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-10/script-59-principal-component-analysis-pca.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-60">
+        <div class="s-title">Script 60 — Group-Aware Cross-Validation to Stop Data Leakage</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-10/script-60-group-aware-cross-validation-to-stop-data-leakage.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-10/script-60-group-aware-cross-validation-to-stop-data-leakage.py" download>Download .py</a>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>Chapter 11. Time Series and Signals</h2>
+      <div class="script" id="script-61">
+        <div class="s-title">Script 61 — Dates, Resampling and Rolling Averages</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-11/script-61-dates-resampling-and-rolling-averages.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-11/script-61-dates-resampling-and-rolling-averages.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-62">
+        <div class="s-title">Script 62 — Plot a Time Series with Trend and Marked Events</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-11/script-62-plot-a-time-series-with-trend-and-marked-events.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-11/script-62-plot-a-time-series-with-trend-and-marked-events.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-63">
+        <div class="s-title">Script 63 — Split a Series into Trend, Season and Noise</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-11/script-63-split-a-series-into-trend-season-and-noise.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-11/script-63-split-a-series-into-trend-season-and-noise.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-64">
+        <div class="s-title">Script 64 — Test Whether a Series Is Stationary</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-11/script-64-test-whether-a-series-is-stationary.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-11/script-64-test-whether-a-series-is-stationary.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-65">
+        <div class="s-title">Script 65 — Autocorrelation (ACF) and Partial Autocorrelation</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-11/script-65-autocorrelation-acf-and-partial-autocorrelation.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-11/script-65-autocorrelation-acf-and-partial-autocorrelation.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-66">
+        <div class="s-title">Script 66 — Forecast with an ARIMA Model and Check the Error</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-11/script-66-forecast-with-an-arima-model-and-check-the-error.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-11/script-66-forecast-with-an-arima-model-and-check-the-error.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-67">
+        <div class="s-title">Script 67 — Find the Main Frequencies in a Signal (FFT)</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-11/script-67-find-the-main-frequencies-in-a-signal-fft.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-11/script-67-find-the-main-frequencies-in-a-signal-fft.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-68">
+        <div class="s-title">Script 68 — Clean a Noisy Signal with a Low-Pass Filter</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-11/script-68-clean-a-noisy-signal-with-a-low-pass-filter.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-11/script-68-clean-a-noisy-signal-with-a-low-pass-filter.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-69">
+        <div class="s-title">Script 69 — Detect Peaks and Events in a Signal</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-11/script-69-detect-peaks-and-events-in-a-signal.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-11/script-69-detect-peaks-and-events-in-a-signal.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-70">
+        <div class="s-title">Script 70 — Event Rates and Waiting Times in a Catalogue</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-11/script-70-event-rates-and-waiting-times-in-a-catalogue.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-11/script-70-event-rates-and-waiting-times-in-a-catalogue.py" download>Download .py</a>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>Chapter 12. Numerical Methods and Simulation</h2>
+      <div class="script" id="script-71">
+        <div class="s-title">Script 71 — Find Roots of an Equation Three Ways</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-12/script-71-find-roots-of-an-equation-three-ways.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-12/script-71-find-roots-of-an-equation-three-ways.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-72">
+        <div class="s-title">Script 72 — Numerical Integration and How Accurate It Is</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-12/script-72-numerical-integration-and-how-accurate-it-is.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-12/script-72-numerical-integration-and-how-accurate-it-is.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-73">
+        <div class="s-title">Script 73 — Solve a System of Differential Equations (SIR Model)</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-12/script-73-solve-a-system-of-differential-equations-sir-model.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-12/script-73-solve-a-system-of-differential-equations-sir-model.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-74">
+        <div class="s-title">Script 74 — Solve Linear Equations and Check the Answer</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-12/script-74-solve-linear-equations-and-check-the-answer.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-12/script-74-solve-linear-equations-and-check-the-answer.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-75">
+        <div class="s-title">Script 75 — Interpolate Between Measurements with Splines</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-12/script-75-interpolate-between-measurements-with-splines.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-12/script-75-interpolate-between-measurements-with-splines.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-76">
+        <div class="s-title">Script 76 — Rates of Change from Measured Data</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-12/script-76-rates-of-change-from-measured-data.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-12/script-76-rates-of-change-from-measured-data.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-77">
+        <div class="s-title">Script 77 — Monte Carlo Estimation with an Error Bar</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-12/script-77-monte-carlo-estimation-with-an-error-bar.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-12/script-77-monte-carlo-estimation-with-an-error-bar.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-78">
+        <div class="s-title">Script 78 — Fit a Probability Distribution to Data</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-12/script-78-fit-a-probability-distribution-to-data.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-12/script-78-fit-a-probability-distribution-to-data.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-79">
+        <div class="s-title">Script 79 — Simulate a Random Process Many Times</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-12/script-79-simulate-a-random-process-many-times.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-12/script-79-simulate-a-random-process-many-times.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-80">
+        <div class="s-title">Script 80 — Sensitivity Analysis with Latin Hypercube Sampling</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-12/script-80-sensitivity-analysis-with-latin-hypercube-sampling.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-12/script-80-sensitivity-analysis-with-latin-hypercube-sampling.py" download>Download .py</a>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>Chapter 13. Optimisation</h2>
+      <div class="script" id="script-81">
+        <div class="s-title">Script 81 — Minimise a Function and Compare Methods</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-13/script-81-minimise-a-function-and-compare-methods.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-13/script-81-minimise-a-function-and-compare-methods.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-82">
+        <div class="s-title">Script 82 — Optimisation with Bounds and Constraints</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-13/script-82-optimisation-with-bounds-and-constraints.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-13/script-82-optimisation-with-bounds-and-constraints.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-83">
+        <div class="s-title">Script 83 — Linear Programming: Plan the Best Mix</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-13/script-83-linear-programming-plan-the-best-mix.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-13/script-83-linear-programming-plan-the-best-mix.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-84">
+        <div class="s-title">Script 84 — Integer Programming: The Knapsack Problem</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-13/script-84-integer-programming-the-knapsack-problem.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-13/script-84-integer-programming-the-knapsack-problem.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-85">
+        <div class="s-title">Script 85 — Global Optimisation for Bumpy Functions</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-13/script-85-global-optimisation-for-bumpy-functions.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-13/script-85-global-optimisation-for-bumpy-functions.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-86">
+        <div class="s-title">Script 86 — A Simple Genetic Algorithm from Scratch</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-13/script-86-a-simple-genetic-algorithm-from-scratch.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-13/script-86-a-simple-genetic-algorithm-from-scratch.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-87">
+        <div class="s-title">Script 87 — Travelling Salesman: Simulated Annealing with 2-Opt</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-13/script-87-travelling-salesman-simulated-annealing-with-2-opt.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-13/script-87-travelling-salesman-simulated-annealing-with-2-opt.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-88">
+        <div class="s-title">Script 88 — Particle Swarm Optimisation from Scratch</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-13/script-88-particle-swarm-optimisation-from-scratch.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-13/script-88-particle-swarm-optimisation-from-scratch.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-89">
+        <div class="s-title">Script 89 — Find and Plot a Pareto Front (Two Objectives)</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-13/script-89-find-and-plot-a-pareto-front-two-objectives.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-13/script-89-find-and-plot-a-pareto-front-two-objectives.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-90">
+        <div class="s-title">Script 90 — Compare Optimisers Fairly over Many Runs</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-13/script-90-compare-optimisers-fairly-over-many-runs.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-13/script-90-compare-optimisers-fairly-over-many-runs.py" download>Download .py</a>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>Chapter 14. Research Workflow and Reporting</h2>
+      <div class="script" id="script-91">
+        <div class="s-title">Script 91 — Turn a Results Table into LaTeX and Markdown</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-14/script-91-turn-a-results-table-into-latex-and-markdown.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-14/script-91-turn-a-results-table-into-latex-and-markdown.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-92">
+        <div class="s-title">Script 92 — Process Many Files and Collect One Results Table</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-14/script-92-process-many-files-and-collect-one-results-table.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-14/script-92-process-many-files-and-collect-one-results-table.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-93">
+        <div class="s-title">Script 93 — Save Results with a Record of How They Were Made</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-14/script-93-save-results-with-a-record-of-how-they-were-made.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-14/script-93-save-results-with-a-record-of-how-they-were-made.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-94">
+        <div class="s-title">Script 94 — Run a Script with Options from the Command Line</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-14/script-94-run-a-script-with-options-from-the-command-line.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-14/script-94-run-a-script-with-options-from-the-command-line.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-95">
+        <div class="s-title">Script 95 — Keep a Log File Instead of Printing</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-14/script-95-keep-a-log-file-instead-of-printing.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-14/script-95-keep-a-log-file-instead-of-printing.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-96">
+        <div class="s-title">Script 96 — Time Your Code and Speed It Up with NumPy</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-14/script-96-time-your-code-and-speed-it-up-with-numpy.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-14/script-96-time-your-code-and-speed-it-up-with-numpy.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-97">
+        <div class="s-title">Script 97 — Run Many Experiments in Parallel</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-14/script-97-run-many-experiments-in-parallel.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-14/script-97-run-many-experiments-in-parallel.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-98">
+        <div class="s-title">Script 98 — Check Your Data Before You Trust Any Result</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-14/script-98-check-your-data-before-you-trust-any-result.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-14/script-98-check-your-data-before-you-trust-any-result.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-99">
+        <div class="s-title">Script 99 — Write Result Sentences for Your Paper Automatically</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-14/script-99-write-result-sentences-for-your-paper-automatically.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-14/script-99-write-result-sentences-for-your-paper-automatically.py" download>Download .py</a>
+        </div>
+      </div>
+      <div class="script" id="script-100">
+        <div class="s-title">Script 100 — A One-Click Report: Figures, Tables and Text</div>
+        <div class="s-btns">
+          <a class="btn view" href="https://github.com/emranislam/python-for-researchers/blob/main/chapter-14/script-100-a-one-click-report-figures-tables-and-text.py">View code</a>
+          <a class="btn dl" href="https://raw.githubusercontent.com/emranislam/python-for-researchers/main/chapter-14/script-100-a-one-click-report-figures-tables-and-text.py" download>Download .py</a>
+        </div>
+      </div>
+    </section>
+  <footer>Code licence: you may copy, change and use these scripts in your
+  own research, theses, teaching and software, including published and
+  commercial work. A mention of the book is welcome but not required.
+  Please do not resell the scripts or publish them as a collection.</footer>
+</main>
+</body>
+</html>
