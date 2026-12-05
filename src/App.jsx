@@ -1130,7 +1130,14 @@ const courseBookToShop = (item) => {
   };
 };
 
-const CV_SHOP_BOOKS = CV_CREDENTIALS.books.map((b, i) => ({
+// Books sold on Amazon: only the cover, the name and the buy button (no author, publisher or ISBN lines).
+const AMAZON_BOOKS = [
+  { title: 'Teaching Mathematics with AI: 100 Prompts', link: 'https://www.amazon.com/dp/B0HTFFHMVH', image: '/assets/books/teaching-mathematics-with-ai.jpg', imageRatio: 781 / 1159 },
+  { title: 'Python for Researchers: 100 Ready-to-Use Scripts', link: 'https://www.amazon.com/dp/B0HTCG5DD7', image: '/assets/books/python-for-researchers.jpg', imageRatio: 781 / 1156 },
+  { title: 'The World of Functions: Volume 1', link: 'https://www.amazon.com/dp/B0HTFWT3CD', image: '/assets/books/the-world-of-functions-vol-1.jpg', imageRatio: 543 / 870 }
+].map((b, i) => ({ ...b, key: `amz-book-${i}`, author: '', series: '', badge: '', meta: '', price: null, icon: '📘', grad: 'from-slate-700 via-slate-800 to-slate-950' }));
+
+const CV_SHOP_BOOKS = [...CV_CREDENTIALS.books.map((b, i) => ({
   key: `cv-book-${i}`,
   series: CV_BOOK_COVERS[i].series,
   title: b.title,
@@ -1141,7 +1148,7 @@ const CV_SHOP_BOOKS = CV_CREDENTIALS.books.map((b, i) => ({
   price: null,
   meta: b.isbn,
   link: b.link || ''
-}));
+})), ...AMAZON_BOOKS];
 
 // ---- The book shelf can be edited on the admin page (sheet 'books'): built-in books can be
 // re-priced, renamed or hidden, and new books can be added.
@@ -1180,13 +1187,14 @@ const rowToShopBook = (r, base = {}) => ({
   key: r.key,
   series: r.series !== undefined && r.series !== '' ? r.series : base.series || '',
   title: r.title || base.title || '',
-  author: r.author || base.author || CV_CREDENTIALS.fullName,
+  author: r.author || (base.author !== undefined ? base.author : CV_CREDENTIALS.fullName),
   grad: BOOK_GRADS[r.cover] || base.grad || BOOK_GRADS[0],
   icon: r.icon || base.icon || '📖',
   badge: r.badge || base.badge || '',
   price: r.price > 0 ? bookPriceText(r.price) : base.price || null,
   meta: r.meta || base.meta || '',
-  image: r.image || '',
+  image: r.image || base.image || '',
+  imageRatio: r.image ? undefined : base.imageRatio,
   link: r.link || base.link || ''
 });
 // Published books shelf: the built-in ones (with admin changes) followed by books added on the admin page.
@@ -1224,7 +1232,7 @@ const openBookOrder = (book) => bookOrderListeners.forEach((fn) => fn(book));
 
 function BookCover({ book, large = false }) {
   return (
-    <div className="relative aspect-[3/4] w-full [perspective:900px]">
+    <div className="relative aspect-[3/4] w-full [perspective:900px]" style={book.image && book.imageRatio ? { aspectRatio: String(book.imageRatio) } : undefined}>
       <div
         className={`relative h-full w-full origin-left rounded-l-[4px] rounded-r-xl bg-gradient-to-br ${book.grad} overflow-hidden shadow-[8px_10px_24px_rgba(0,0,0,0.55)] transition-transform duration-500 group-hover:[transform:rotateY(-10deg)]`}
       >
@@ -1282,12 +1290,13 @@ function BookShopCard({ book, onDetails, light = false }) {
             {book.badge}
           </span>
         )}
-        <div className={`text-sm font-extrabold leading-snug line-clamp-2 ${light ? 'text-[#14213d]' : 'text-white'}`}>
+        <div className={`text-sm font-extrabold leading-snug ${book.author || book.meta ? 'line-clamp-2' : 'line-clamp-4'} ${light ? 'text-[#14213d]' : 'text-white'}`}>
           {book.title}
         </div>
-        <div className={`text-[11px] ${light ? 'text-[#5b6882]' : 'text-slate-400'}`}>লেখক: {book.author}</div>
+        {book.author && <div className={`text-[11px] ${light ? 'text-[#5b6882]' : 'text-slate-400'}`}>লেখক: {book.author}</div>}
         {book.meta && <div className={`text-[10px] line-clamp-1 ${light ? 'text-[#8a94a8]' : 'text-slate-500'}`}>{book.meta}</div>}
       </div>
+      {(book.price || book.series) && (
       <div className="pt-2.5">
         {book.price ? (
           <>
@@ -1298,6 +1307,7 @@ function BookShopCard({ book, onDetails, light = false }) {
           <span className={`text-[11px] font-semibold ${light ? 'text-[#2c7353]' : 'text-teal-300'}`}>{book.series}</span>
         )}
       </div>
+      )}
       <div className={`grid gap-2 pt-2.5 ${onDetails ? 'grid-cols-2' : 'grid-cols-1'}`}>
         {onDetails && (
           <button
