@@ -1134,6 +1134,7 @@ const courseBookToShop = (item) => {
 const AMAZON_BOOKS = [
   { title: 'Teaching Mathematics with AI: 100 Prompts', link: 'https://www.amazon.com/dp/B0HTFFHMVH', image: '/assets/books/teaching-mathematics-with-ai.jpg', imageRatio: 781 / 1159 },
   { title: 'Python for Researchers: 100 Ready-to-Use Scripts', link: 'https://www.amazon.com/dp/B0HTCG5DD7', image: '/assets/books/python-for-researchers.jpg', imageRatio: 781 / 1156 },
+  { title: 'Prompt Engineering: The 100 Most Useful Prompts', link: 'https://www.amazon.co.uk/dp/B0GX3B52GT', image: '/assets/books/prompt-engineering-100-prompts.jpg', imageRatio: 725 / 1160 },
   { title: 'The World of Functions: Volume 1', link: 'https://www.amazon.com/dp/B0HTFWT3CD', image: '/assets/books/the-world-of-functions-vol-1.jpg', imageRatio: 543 / 870 }
 ].map((b, i) => ({ ...b, key: `amz-book-${i}`, author: '', series: '', badge: '', meta: '', price: null, icon: '📘', grad: 'from-slate-700 via-slate-800 to-slate-950' }));
 
