@@ -52,11 +52,20 @@ function fallback(r) {
         .join(' › ')}</nav>`
     : '';
   const kids = r.children.length ? `<ul>${r.children.map((c) => `<li>${link(c)}</li>`).join('')}</ul>` : '';
+  const body = (r.body || [])
+    .map(
+      (b) =>
+        `<section><h2 style="font-size:1.2rem;font-weight:700;margin:1.4rem 0 .4rem">${esc(b.h)}</h2>${b.p ? `<p>${esc(b.p)}</p>` : ''}${
+          b.items ? `<ul>${b.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : ''
+        }</section>`
+    )
+    .join('');
   return `
         <main style="max-width:48rem;margin:0 auto;padding:2rem 1rem;color:#e2e8f0;font-family:system-ui,sans-serif;line-height:1.6">
             ${crumbs}
             <h1 style="font-size:1.75rem;font-weight:800">${esc(r.heading)}</h1>
             <p>${esc(r.summary || r.description)}</p>
+            ${body}
             ${kids}
             <nav aria-label="main"><ul>${mainLinks.map((l) => `<li>${link(l)}</li>`).join('')}</ul></nav>
             <noscript><p>এই সাইট দেখতে JavaScript চালু করুন।</p></noscript>
@@ -86,7 +95,7 @@ function render(r, extra = {}) {
     .replace('{{PRELOAD}}', () => preload)
     .replace(/{{TITLE}}/g, () => esc(r.title))
     .replace(/{{DESCRIPTION}}/g, () => esc(r.description))
-    .replace(/{{URL}}/g, () => SITE_ORIGIN + r.path)
+    .replace(/{{URL}}/g, () => SITE_ORIGIN + (r.canonical || r.path))
     .replace('{{ROBOTS}}', r.index ? 'index, follow, max-image-preview:large' : 'noindex, nofollow')
     .replace('{{BREADCRUMBS}}', () => breadcrumbs(r))
     .replace('{{FALLBACK}}', () => fallback(r));
@@ -118,7 +127,8 @@ fs.writeFileSync(
 );
 
 const today = new Date().toISOString().slice(0, 10);
-const urls = routes.filter((r) => r.index);
+// The sitemap lists only pages that are their own canonical address.
+const urls = routes.filter((r) => r.index && (!r.canonical || r.canonical === r.path));
 fs.writeFileSync(
   path.join(root, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +

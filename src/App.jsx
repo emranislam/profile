@@ -3556,6 +3556,9 @@ const routeInfo = (st) => {
   const make = (o) => ({ path, index: true, children: [], crumbs: [home], ...o, description: clipText(o.description || o.summary) });
   const suffix = ' | Emran Islam';
   const link = (nav, label) => ({ path: navStateToPath(nav), label });
+  // Plain text the static page carries for search engines: [{ h, p?, items? }].
+  const section = (h, items) => (items && items.length ? { h, items } : null);
+  const para = (h, p) => (p ? { h, p } : null);
   const pageLink = (page) => link({ page }, page === 'HSC Bangla Version' ? 'HSC উচ্চতর গণিত (বাংলা ভার্সন)' : page === 'Private Batch' ? 'প্রাইভেট ব্যাচ' : PART3_ACADEMIC_TRACKS[page] ? PART3_ACADEMIC_TRACKS[page].title : page);
 
   if (!st || st.page === 'HOME') return make({ title: HOME_TITLE, heading: 'ইমরান ইসলাম (Emran Islam) — গণিতের প্রভাষক, ঢাকা', summary: HOME_DESCRIPTION, crumbs: [] });
@@ -3585,11 +3588,18 @@ const routeInfo = (st) => {
       return make({
         title: `${ch.title} (${ch.eng}) — ${paper.title} ${ch.num}${suffix}`,
         heading: `${paper.title} — ${ch.num}: ${ch.title}`,
-        summary: `${paper.title}, ${ch.num} "${ch.title}" (${ch.eng}): ধাপে ধাপে লেকচার, সেলফ টেস্ট ও MCQ কুইজ।${chapterNotes(ch.id) ? ` এই অধ্যায়ে যা শিখবেন: ${chapterNotes(ch.id).join('; ')}।` : ''}`,
+        summary: `${paper.title}, ${ch.num} "${ch.title}" (${ch.eng}): ধাপে ধাপে লেকচার, সেলফ টেস্ট ও MCQ কুইজ।`,
         description: chapterNotes(ch.id)
           ? `${paper.title} ${ch.num}: ${ch.title} — ${chapterNotes(ch.id).slice(0, 3).join('; ')}।`
           : `${paper.title} ${ch.num}: ${ch.title} (${ch.eng}) — ধাপে ধাপে লেকচার, সেলফ টেস্ট ও MCQ কুইজ।`,
-        crumbs: [home, parentLink, link({ page: parent, options: { bvPaperKey: paper.id } }, paper.title)]
+        crumbs: [home, parentLink, link({ page: parent, options: { bvPaperKey: paper.id } }, paper.title)],
+        body: [
+          section('এই অধ্যায়ে যা শিখবেন', chapterNotes(ch.id)),
+          para('অধ্যায় পরিচিতি', `${paper.title}, ${ch.num}: ${ch.title} (${ch.eng})। প্রতিটি লেকচারের সাথে ক্লাস নোট (PDF), ভিডিও লেকচার ও সেলফ টেস্ট থাকে, আর অধ্যায় শেষে MCQ কুইজ দিয়ে নিজেকে যাচাই করা যায়।`)
+        ].filter(Boolean),
+        children: paper.chapters
+          .filter((x) => x.id !== ch.id)
+          .map((x) => link({ page: 'COURSE', course: { kind: 'bvChapter', paperKey: paper.id, chapterId: x.id, parent } }, `${x.num}: ${x.title}`))
       });
     }
     if (c.kind === 'track' || c.kind === 'trackChapter') {
@@ -3612,6 +3622,10 @@ const routeInfo = (st) => {
           heading: modName,
           summary: `${modName}: ${mod.sub}. অধ্যায়: ${mod.chapters.map((x) => x.title).join(', ')}।`,
           crumbs: [home, parentLink, ...univCrumb],
+          body: [
+            para(`${modName} সম্পর্কে`, mod.sub),
+            section('অধ্যায় ও বিষয় সমূহ', mod.chapters.map((x) => `${x.num} — ${x.title}${x.eng ? ` (${x.eng})` : ''}`))
+          ].filter(Boolean),
           children: mod.chapters.map((ch, i) => link({ page: 'COURSE', course: { kind: 'trackChapter', trackId: c.trackId, moduleIdx: c.moduleIdx, chapterIdx: i, parent } }, `${ch.num} — ${ch.title}`))
         });
       }
@@ -3620,15 +3634,24 @@ const routeInfo = (st) => {
       return make({
         title: `${ch.title} (${ch.eng}) — ${modName}${suffix}`,
         heading: `${modName} — ${ch.num}: ${ch.title}`,
-        summary: ch.topics
-          ? `${modName}, ${ch.num}: ${ch.title}. Topics: ${ch.topics.join('; ')}.`
-          : `${ch.title}: ${ch.eng}. ${modName} (${track.id}) এর লেকচার, নোট ও সেলফ টেস্ট।${chapterNotes(ch.id) ? ` What you will learn: ${chapterNotes(ch.id).join('; ')}.` : ''}`,
+        summary: `${modName}, ${ch.num}: ${ch.title}${ch.eng ? ` (${ch.eng})` : ''} — লেকচার, নোট ও সেলফ টেস্ট।`,
         description: ch.topics
           ? `${modName} — ${ch.title}: ${ch.topics.join(', ')}.`
           : chapterNotes(ch.id)
           ? `${ch.title} — ${modName}: ${chapterNotes(ch.id).slice(0, 3).join('; ')}. First lecture free.`
           : `${ch.title} (${ch.eng}) — ${modName}: লেকচার, নোট ও সেলফ টেস্ট।`,
-        crumbs: [home, parentLink, ...univCrumb, modLink]
+        crumbs: [home, parentLink, ...univCrumb, modLink],
+        body: [
+          section('এই অধ্যায়ের বিষয়', ch.topics || chapterNotes(ch.id)),
+          section(
+            'লেকচারের তালিকা',
+            (ch.topics || mod.lectureBlueprint || []).map((t, i) => `লেকচার ${i + 1}: ${ch.title} — ${t}`)
+          )
+        ].filter(Boolean),
+        children: mod.chapters
+          .map((x, i) => ({ x, i }))
+          .filter(({ i }) => i !== c.chapterIdx)
+          .map(({ x, i }) => link({ page: 'COURSE', course: { kind: 'trackChapter', trackId: c.trackId, moduleIdx: c.moduleIdx, chapterIdx: i, parent } }, `${x.num} — ${x.title}`))
       });
     }
     if (c.kind === 'about') {
@@ -3655,6 +3678,15 @@ const routeInfo = (st) => {
         heading: paper.title,
         summary: `${paper.title}: ${paper.chapters.map((c) => c.title).join(', ')}। প্রতিটি অধ্যায়ে ধারাবাহিক লেকচার, সেলফ টেস্ট ও MCQ কুইজ।`,
         crumbs: [home, pageLink(page)],
+        body: [
+          section(
+            'অধ্যায় ও মূল বিষয়',
+            paper.chapters.map((x) => {
+              const n = chapterNotes(x.id);
+              return `${x.num}: ${x.title} (${x.eng})${n ? ` — ${n.slice(0, 2).join('; ')}` : ''}`;
+            })
+          )
+        ].filter(Boolean),
         children: paper.chapters.map((ch) => link({ page: 'COURSE', course: { kind: 'bvChapter', paperKey: paper.id, chapterId: ch.id, parent: page } }, `${ch.num}: ${ch.title}`))
       });
     }
@@ -3676,6 +3708,7 @@ const routeInfo = (st) => {
         heading: u.full,
         summary: `${u.full} ভর্তি পরীক্ষার গণিত প্রস্তুতি: অধ্যায় ভিত্তিক ক্লাস ও মডেল টেস্ট।`,
         crumbs: [home, pageLink(page)],
+        body: [section('এই বিশ্ববিদ্যালয়ের প্রস্তুতির অংশ', sections.map(({ m }) => `${m.cardLabel}${m.sub ? ` — ${m.sub}` : ''}: ${m.chapters.map((x) => x.title).join(', ')}`))].filter(Boolean),
         children: sections.map(({ m, i }) => link({ page: 'COURSE', course: { kind: 'track', trackId: page, moduleIdx: i, parent: page } }, `${u.name} — ${m.cardLabel}`))
       });
     }
@@ -3697,6 +3730,7 @@ const routeInfo = (st) => {
         heading: `B.Sc. (Honours) Mathematics — ${y.name}`,
         summary: `${y.full}: ${courses.map(({ m }) => `${m.courseCode} ${m.name}`).join(', ')}।`,
         crumbs: [home, pageLink(page)],
+        body: [section(`${y.name}র কোর্স সমূহ`, courses.map(({ m }) => `${m.courseCode} ${m.name}${m.sub ? ` — ${m.sub}` : ''}`))].filter(Boolean),
         children: courses.map(({ m, i }) => link({ page: 'COURSE', course: { kind: 'track', trackId: page, moduleIdx: i, parent: page } }, `${m.courseCode}: ${m.name}`))
       });
     }
@@ -3713,6 +3747,7 @@ const routeInfo = (st) => {
       title: `${track.title}${suffix}`,
       heading: track.title,
       summary: `${track.subtitle} ${track.modules.map((m) => m.name).join('; ')}।`,
+      body: [section('এই অংশের কোর্স ও বিষয়', track.modules.map((m) => `${m.courseCode ? `${m.courseCode} ` : ''}${m.name}${m.sub ? ` — ${m.sub}` : ''}`))].filter(Boolean),
       children: track.modules.map((m, i) => link({ page: 'COURSE', course: { kind: 'track', trackId: page, moduleIdx: i, parent: page } }, m.name))
     });
   }
@@ -3720,7 +3755,8 @@ const routeInfo = (st) => {
     if (o.researchCardId) {
       const card = RESEARCH_SHOWCASE_CARDS.find((x) => x.id === o.researchCardId);
       if (!card) return null;
-      return make({ title: `${card.title} — Research${suffix}`, heading: card.title, summary: card.sub, crumbs: [home, link({ page }, 'Research & Papers')] });
+      // Every research card opens the same research page with one card unfolded, so search engines should treat /research/ as the one page.
+      return make({ title: `${card.title} — Research${suffix}`, heading: card.title, summary: card.sub, crumbs: [home, link({ page }, 'Research & Papers')], canonical: navStateToPath({ page }) });
     }
     return make({
       title: `Research, Papers & Thesis Consultation — Emran Islam${suffix.replace(' | Emran Islam', '')}`,
