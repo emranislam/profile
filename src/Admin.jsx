@@ -2,7 +2,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import MathText, { hasMath } from './MathText.jsx';
 import { parseQuestions, readDocxText } from './quizTools.js';
 import { ExternalLink, Facebook } from 'lucide-react';
-import { BOOK_GRADS, BV_LECTURES, BookCover, COURSE_BOOK_ORIGINAL, COURSE_LECTURES, CV_SHOP_BOOKS, ChoiceChips, EXTRA_TOPIC, FB_LINK_RE, HSC_BV_PAPERS, PART3_ACADEMIC_TRACKS, SITE_LINKS, SPECIAL_COURSES_WITH_BOOKS, contentCache, currentOutline, demoVideoId, dhakaDay, lectureCountFor, loadContent, outlineDefaults, priceNumber, priceRules, toBnDigits, useContent, youtubeId } from './App.jsx';
+import { BOOKS_ENABLED, BOOK_GRADS, BV_LECTURES, BookCover, COURSE_BOOK_ORIGINAL, COURSE_LECTURES, CV_SHOP_BOOKS, ChoiceChips, EXTRA_TOPIC, FB_LINK_RE, HSC_BV_PAPERS, PART3_ACADEMIC_TRACKS, SITE_LINKS, SPECIAL_COURSES_WITH_BOOKS, contentCache, currentOutline, demoVideoId, dhakaDay, lectureCountFor, loadContent, outlineDefaults, priceNumber, priceRules, toBnDigits, useContent, youtubeId } from './App.jsx';
 
 // Every course → chapter → lecture key the site uses, for the admin page.
 const adminCatalog = (content) => {
@@ -917,7 +917,7 @@ function AdminPage() {
       )}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <ChoiceChips
-          options={['🎥 লেকচার', '📚 অধ্যায়', '📝 MCQ কুইজ', '🏁 লাইভ এক্সাম', '📅 প্রাইভেট স্লট', '💳 পেমেন্ট', '📦 বই অর্ডার', '📖 বই', '⭐ মতামত', '🏠 হোম']}
+          options={['🎥 লেকচার', '📚 অধ্যায়', '📝 MCQ কুইজ', '🏁 লাইভ এক্সাম', '📅 প্রাইভেট স্লট', '💳 পেমেন্ট', '📦 বই অর্ডার', '📖 বই', '⭐ মতামত', '🏠 হোম'].filter((o) => BOOKS_ENABLED || (o !== '📦 বই অর্ডার' && o !== '📖 বই'))}
           value={{ lectures: '🎥 লেকচার', outline: '📚 অধ্যায়', quiz: '📝 MCQ কুইজ', exams: '🏁 লাইভ এক্সাম', slots: '📅 প্রাইভেট স্লট', payments: '💳 পেমেন্ট', orders: '📦 বই অর্ডার', books: '📖 বই', reviews: '⭐ মতামত', home: '🏠 হোম' }[tab]}
           onChange={(v) => setTab({ '🎥 লেকচার': 'lectures', '📚 অধ্যায়': 'outline', '📝 MCQ কুইজ': 'quiz', '🏁 লাইভ এক্সাম': 'exams', '📅 প্রাইভেট স্লট': 'slots', '💳 পেমেন্ট': 'payments', '📦 বই অর্ডার': 'orders', '📖 বই': 'books', '⭐ মতামত': 'reviews', '🏠 হোম': 'home' }[v])}
         />

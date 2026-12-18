@@ -27,6 +27,10 @@ import {
   Mail
 } from 'lucide-react';
 
+// The books (shop shelf, author page, book listings, course books, order form) are switched off.
+// Set this to true to bring all of them back; nothing else needs to change.
+const BOOKS_ENABLED = false;
+
 const CV_CREDENTIALS = {
   fullName: 'Emran Islam',
   titles: 'Lecturer in Mathematics | PhD Applicant — Optimization & Computational Mathematics',
@@ -478,7 +482,7 @@ const EV_SPECIAL_COURSES = [
   }
 ];
 
-const RESEARCH_SHOWCASE_CARDS = [
+const RESEARCH_SHOWCASE_CARDS_ALL = [
   {
     id: 'thesis-consultation',
     code: 'PAID MENTORSHIP',
@@ -540,6 +544,7 @@ const RESEARCH_SHOWCASE_CARDS = [
     badge: 'Open Science'
   }
 ];
+const RESEARCH_SHOWCASE_CARDS = RESEARCH_SHOWCASE_CARDS_ALL.filter((c) => BOOKS_ENABLED || c.id !== 'academic-books');
 
 // ---------------------------------------------------------------- Admission (ভর্তি পরীক্ষা)
 // The Admission page shows one card per university; each university has two sections
@@ -1443,7 +1448,7 @@ function ImageTile({ src, label, onClick }) {
 // ---------------------------------------------------------------- About Me (light editorial design)
 const ABOUT_PORTRAIT = '/assets/emran-portrait.webp';
 
-const ABOUT_ROLES = [
+const ABOUT_ROLES_ALL = [
   {
     key: 'teacher',
     title: 'Teacher',
@@ -1481,6 +1486,7 @@ const ABOUT_ROLES = [
     border: 'border-[#e3dbf5]'
   }
 ];
+const ABOUT_ROLES = ABOUT_ROLES_ALL.filter((r) => BOOKS_ENABLED || r.key !== 'author');
 
 const ABOUT_FACTS = [
   { Icon: GraduationCap, label: 'Education', value: 'M.Sc. & B.Sc. (Hons) in Mathematics, Jahangirnagar University' },
@@ -1542,13 +1548,18 @@ function AboutPage({ onOpenRole, onOpenCv }) {
             </h2>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-lg text-[#4a5875] sm:text-xl">
               <span>Teacher</span><span className="text-[#9aa5bb]">•</span>
-              <span>Researcher</span><span className="text-[#9aa5bb]">•</span>
-              <span>Author</span>
+              <span>Researcher</span>
+              {BOOKS_ENABLED && (
+                <>
+                  <span className="text-[#9aa5bb]">•</span>
+                  <span>Author</span>
+                </>
+              )}
             </div>
             <p className="max-w-xl text-[15px] leading-relaxed text-[#33405a]">
-              I am a passionate educator, researcher and writer, dedicated to making mathematics more
+              I am a passionate {BOOKS_ENABLED ? 'educator, researcher and writer,' : 'educator and researcher'} dedicated to making mathematics more
               accessible, meaningful and useful in the real world. I teach at Hamdard Public College,
-              Dhaka, and through teaching, research and writing I aim to contribute to a better
+              Dhaka, and through {BOOKS_ENABLED ? 'teaching, research and writing' : 'teaching and research'} I aim to contribute to a better
               understanding of mathematics and its role in solving important problems.
             </p>
             <div className="pt-1 text-[#1d2a44]">
@@ -1587,7 +1598,7 @@ function AboutPage({ onOpenRole, onOpenCv }) {
 
       {/* ROLE CARDS */}
       <div className="mx-auto max-w-[1200px] px-5 py-12 sm:px-8">
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+        <div className={`grid grid-cols-1 gap-5 ${ABOUT_ROLES.length > 2 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
           {ABOUT_ROLES.map((r) => (
             <button
               key={r.key}
@@ -1853,7 +1864,7 @@ function AboutResearcherPage({ openSubPage }) {
             <div className="mt-2 font-semibold text-[#14213d]">Improved Nearest Neighbour Algorithm for TSP</div>
             <div className="mt-1 text-sm text-[#5b6882]">IJSRCSEIT & IJMTT</div>
           </div>
-          {CV_CREDENTIALS.books.slice(0, 2).map((b) => (
+          {BOOKS_ENABLED && CV_CREDENTIALS.books.slice(0, 2).map((b) => (
             <div key={b.title} className="rounded-2xl border border-[#e3e6ee] bg-white p-5">
               <div className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#5d41a8]">MONOGRAPH</div>
               <div className="mt-2 font-semibold text-[#14213d]">{b.title}</div>
@@ -3573,7 +3584,7 @@ const routeInfo = (st) => {
       return make({
         title: `${course.courseTitle} মাস্টার কোর্স — HSC উচ্চতর গণিত${suffix}`,
         heading: `${course.courseTitle} (${course.courseEng})`,
-        summary: `${course.courseEng} — ${course.chaptersIncluded}। ${course.liveSchedule}। কোর্স ফি ${course.priceBdt}। বই: ${course.bookTitle}।`,
+        summary: `${course.courseEng} — ${course.chaptersIncluded}। ${course.liveSchedule}। কোর্স ফি ${course.priceBdt}।`,
         crumbs: [home, parentLink],
         children: course.syllabusChapters.map((ch) => {
           const pk = paperKeyOfChapter(ch.chId);
@@ -3693,7 +3704,7 @@ const routeInfo = (st) => {
     return make({
       title: `HSC উচ্চতর গণিত (বাংলা ভার্সন) — ১ম ও ২য় পত্র, স্পেশাল কোর্স${suffix}`,
       heading: 'HSC উচ্চতর গণিত — বাংলা ভার্সন',
-      summary: 'উচ্চতর গণিত ১ম ও ২য় পত্রের সব অধ্যায় — লেকচার, সেলফ টেস্ট ও MCQ কুইজসহ। লেখকের বই ও PDF কপি।',
+      summary: 'উচ্চতর গণিত ১ম ও ২য় পত্রের সব অধ্যায় — লেকচার, সেলফ টেস্ট ও MCQ কুইজসহ।',
       children: Object.values(HSC_BV_PAPERS).map((p) => link({ page, options: { bvPaperKey: p.id } }, `${p.title}ের অধ্যায় সমূহ`))
     });
   }
@@ -3767,9 +3778,9 @@ const routeInfo = (st) => {
   }
   if (page === 'About Me') {
     return make({
-      title: `About Emran Islam — Teacher, Researcher & Author${suffix.replace(' | Emran Islam', '')}`,
+      title: `About Emran Islam — Teacher${BOOKS_ENABLED ? ', Researcher & Author' : ' & Researcher'}${suffix.replace(' | Emran Islam', '')}`,
       heading: 'About Emran Islam',
-      summary: 'ইমরান ইসলাম: গণিতের শিক্ষক, গবেষক ও লেখক। Lecturer in Mathematics, Hamdard Public College, Dhaka; M.Sc. and B.Sc. (Hons) from Jahangirnagar University.',
+      summary: `ইমরান ইসলাম: গণিতের শিক্ষক${BOOKS_ENABLED ? ', গবেষক ও লেখক' : ' ও গবেষক'}। Lecturer in Mathematics, Hamdard Public College, Dhaka; M.Sc. and B.Sc. (Hons) from Jahangirnagar University.`,
       children: ABOUT_ROLES.map((r) => link({ page: 'COURSE', course: { kind: 'about', role: r.key, parent: page } }, r.title))
     });
   }
@@ -5139,7 +5150,7 @@ export default function App() {
                 </span>
               </div>
               <p className="text-xs text-slate-400">
-                Lecturer in Mathematics<span className="hidden sm:inline"> (Hamdard Public College, Dhaka) • Optimization & ML Researcher • Author</span>
+                Lecturer in Mathematics<span className="hidden sm:inline"> (Hamdard Public College, Dhaka) • Optimization & ML Researcher{BOOKS_ENABLED ? ' • Author' : ''}</span>
               </p>
             </div>
           </div>
@@ -5228,12 +5239,14 @@ export default function App() {
             >
               🔬 Research
             </button>
+            {BOOKS_ENABLED && (
             <button
               onClick={() => setBookModalOpen(true)}
               className="px-3 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 transition"
             >
               📚 বইসমূহ
             </button>
+            )}
             <button
               onClick={() => openSubPage('About Me')}
               className={`px-3 py-2 rounded-xl text-xs font-bold transition ${
@@ -5344,7 +5357,9 @@ export default function App() {
                 </div>
                 <div className="flex flex-wrap gap-x-6 gap-y-2 pt-1 text-xs text-slate-400 sm:text-sm">
                   <span><b className="text-base font-black text-white sm:text-lg">৮+</b> বছর কলেজে শিক্ষকতা</span>
+                  {BOOKS_ENABLED && (
                   <span><b className="text-base font-black text-white sm:text-lg">{toBnDigits(SPECIAL_COURSES_WITH_BOOKS.length + CV_SHOP_BOOKS.length)}</b>টি বইয়ের লেখক</span>
+                  )}
                   <span><b className="text-base font-black text-white sm:text-lg">M.Sc.</b> জাহাঙ্গীরনগর বিশ্ববিদ্যালয়</span>
                 </div>
               </div>
@@ -5415,6 +5430,7 @@ export default function App() {
           <DailyQuestion />
 
           {/* BOOK SHELF */}
+          {BOOKS_ENABLED && (
           <div id="home-books" className="rounded-[30px] bg-gradient-to-b from-slate-900/90 to-slate-950 border border-amber-500/30 p-5 sm:p-7 space-y-5 shadow-xl">
             <div className="flex items-center justify-between gap-3">
               <h3 className="text-xl sm:text-2xl font-extrabold text-white flex items-center gap-2">
@@ -5437,6 +5453,7 @@ export default function App() {
               ))}
             </div>
           </div>
+          )}
 
           <ProofSection />
           <FaqSection />
@@ -5555,6 +5572,7 @@ export default function App() {
               </div>
 
               {/* Authored books (shop style) */}
+              {BOOKS_ENABLED && (
               <div id="special-courses-row" className="relative space-y-3 pt-6 border-t border-slate-800/90">
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-sm font-extrabold text-white flex items-center gap-2">
@@ -5570,6 +5588,7 @@ export default function App() {
                   ))}
                 </div>
               </div>
+              )}
             </>
           )}
         </div>
@@ -5860,14 +5879,14 @@ export default function App() {
                       >
                         Enroll Now ({activeSpecialCourse.priceBdt})
                       </button>
-                    ) : (
+                    ) : BOOKS_ENABLED ? (
                       <button
                         onClick={() => setSelectedSpecialCourseModal(activeSpecialCourse)}
                         className="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-[11px] font-bold border border-slate-700"
                       >
                         📖 কোর্সের বই দেখুন
                       </button>
-                    )}
+                    ) : null}
                   </div>
                 </div>
               </div>
@@ -6063,6 +6082,7 @@ export default function App() {
               </div>
             </div>
 
+          {BOOKS_ENABLED && (
           <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 border border-slate-800 p-5 sm:p-7 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
             <div className="sm:col-span-4 lg:col-span-3 group max-w-[220px] w-full mx-auto">
               <BookCover book={courseBookToShop(activeSpecialCourse)} large />
@@ -6087,6 +6107,7 @@ export default function App() {
               </div>
             </div>
           </div>
+          )}
         </main>
       )}
 
@@ -7036,7 +7057,7 @@ export default function App() {
       })()}
 
       {/* SPECIAL COURSE & FEATURED BOOK MODAL */}
-      {selectedSpecialCourseModal && (
+      {BOOKS_ENABLED && selectedSpecialCourseModal && (
         <div
           onClick={() => setSelectedSpecialCourseModal(null)}
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4"
@@ -7100,7 +7121,7 @@ export default function App() {
       <FloatingContact onAsk={() => askQuestion()} />
 
       {/* AUTHORED BOOKS MODAL (shop style) */}
-      {bookModalOpen && (
+      {BOOKS_ENABLED && bookModalOpen && (
         <div
           onClick={() => setBookModalOpen(false)}
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4"
@@ -7287,7 +7308,7 @@ export default function App() {
                     </a>
                   </li>
                 ))}
-                {col.title === 'আরও' && (
+                {BOOKS_ENABLED && col.title === 'আরও' && (
                   <li>
                     <button type="button" onClick={() => setBookModalOpen(true)} className="text-sm text-slate-400 transition hover:text-teal-300">
                       বইসমূহ
@@ -7335,6 +7356,7 @@ export default function App() {
 
 // Shared with the lazily loaded admin panel (src/Admin.jsx).
 export {
+  BOOKS_ENABLED,
   BOOK_GRADS,
   BV_LECTURES,
   BookCover,
