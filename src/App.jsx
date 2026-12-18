@@ -29,7 +29,10 @@ import {
 
 // The books (shop shelf, author page, book listings, course books, order form) are switched off.
 // Set this to true to bring all of them back; nothing else needs to change.
-const BOOKS_ENABLED = false;
+const BOOKS_ENABLED = true;
+// Only the two LAP Lambert books stay on the shelf. The Amazon books added later, the course books
+// (The Fuel of Higher Math series) and the textbook entry are hidden. Set to true to bring them back.
+const EXTRA_BOOKS_ENABLED = false;
 
 const CV_CREDENTIALS = {
   fullName: 'Emran Islam',
@@ -1154,7 +1157,7 @@ const CV_SHOP_BOOKS = [...CV_CREDENTIALS.books.map((b, i) => ({
   price: null,
   meta: b.isbn,
   link: b.link || ''
-})), ...AMAZON_BOOKS];
+})).filter((b, i) => EXTRA_BOOKS_ENABLED || i < 2), ...(EXTRA_BOOKS_ENABLED ? AMAZON_BOOKS : [])];
 
 // ---- The book shelf can be edited on the admin page (sheet 'books'): built-in books can be
 // re-priced, renamed or hidden, and new books can be added.
@@ -1188,7 +1191,7 @@ const applyBooks = (list) => {
   customBookRows = rows.filter((r) => !builtIn.has(r.key));
 };
 const bookHidden = (key) => !!(bookRows[key] && bookRows[key].status === 'hidden');
-const visibleCourseBooks = () => SPECIAL_COURSES_WITH_BOOKS.filter((c) => !bookHidden(c.id));
+const visibleCourseBooks = () => (EXTRA_BOOKS_ENABLED ? SPECIAL_COURSES_WITH_BOOKS.filter((c) => !bookHidden(c.id)) : []);
 const rowToShopBook = (r, base = {}) => ({
   key: r.key,
   series: r.series !== undefined && r.series !== '' ? r.series : base.series || '',
@@ -5358,7 +5361,7 @@ export default function App() {
                 <div className="flex flex-wrap gap-x-6 gap-y-2 pt-1 text-xs text-slate-400 sm:text-sm">
                   <span><b className="text-base font-black text-white sm:text-lg">৮+</b> বছর কলেজে শিক্ষকতা</span>
                   {BOOKS_ENABLED && (
-                  <span><b className="text-base font-black text-white sm:text-lg">{toBnDigits(SPECIAL_COURSES_WITH_BOOKS.length + CV_SHOP_BOOKS.length)}</b>টি বইয়ের লেখক</span>
+                  <span><b className="text-base font-black text-white sm:text-lg">{toBnDigits((EXTRA_BOOKS_ENABLED ? SPECIAL_COURSES_WITH_BOOKS.length : 0) + CV_SHOP_BOOKS.length)}</b>টি বইয়ের লেখক</span>
                   )}
                   <span><b className="text-base font-black text-white sm:text-lg">M.Sc.</b> জাহাঙ্গীরনগর বিশ্ববিদ্যালয়</span>
                 </div>
@@ -5879,7 +5882,7 @@ export default function App() {
                       >
                         Enroll Now ({activeSpecialCourse.priceBdt})
                       </button>
-                    ) : BOOKS_ENABLED ? (
+                    ) : EXTRA_BOOKS_ENABLED ? (
                       <button
                         onClick={() => setSelectedSpecialCourseModal(activeSpecialCourse)}
                         className="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-[11px] font-bold border border-slate-700"
@@ -6082,7 +6085,7 @@ export default function App() {
               </div>
             </div>
 
-          {BOOKS_ENABLED && (
+          {EXTRA_BOOKS_ENABLED && (
           <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 border border-slate-800 p-5 sm:p-7 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
             <div className="sm:col-span-4 lg:col-span-3 group max-w-[220px] w-full mx-auto">
               <BookCover book={courseBookToShop(activeSpecialCourse)} large />
@@ -7357,6 +7360,7 @@ export default function App() {
 // Shared with the lazily loaded admin panel (src/Admin.jsx).
 export {
   BOOKS_ENABLED,
+  EXTRA_BOOKS_ENABLED,
   BOOK_GRADS,
   BV_LECTURES,
   BookCover,
