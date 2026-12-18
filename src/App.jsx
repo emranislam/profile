@@ -27,6 +27,13 @@ import {
   Mail
 } from 'lucide-react';
 
+// The books (shop shelf, author page, book listings, course books, order form) are switched off.
+// Set this to true to bring all of them back; nothing else needs to change.
+const BOOKS_ENABLED = true;
+// Only the two LAP Lambert books stay on the shelf. The Amazon books added later, the course books
+// (The Fuel of Higher Math series) and the textbook entry are hidden. Set to true to bring them back.
+const EXTRA_BOOKS_ENABLED = false;
+
 const CV_CREDENTIALS = {
   fullName: 'Emran Islam',
   titles: 'Lecturer in Mathematics | PhD Applicant — Optimization & Computational Mathematics',
@@ -478,7 +485,7 @@ const EV_SPECIAL_COURSES = [
   }
 ];
 
-const RESEARCH_SHOWCASE_CARDS = [
+const RESEARCH_SHOWCASE_CARDS_ALL = [
   {
     id: 'thesis-consultation',
     code: 'PAID MENTORSHIP',
@@ -540,6 +547,7 @@ const RESEARCH_SHOWCASE_CARDS = [
     badge: 'Open Science'
   }
 ];
+const RESEARCH_SHOWCASE_CARDS = RESEARCH_SHOWCASE_CARDS_ALL.filter((c) => BOOKS_ENABLED || c.id !== 'academic-books');
 
 // ---------------------------------------------------------------- Admission (ভর্তি পরীক্ষা)
 // The Admission page shows one card per university; each university has two sections
@@ -1149,7 +1157,7 @@ const CV_SHOP_BOOKS = [...CV_CREDENTIALS.books.map((b, i) => ({
   price: null,
   meta: b.isbn,
   link: b.link || ''
-})), ...AMAZON_BOOKS];
+})).filter((b, i) => EXTRA_BOOKS_ENABLED || i < 2), ...(EXTRA_BOOKS_ENABLED ? AMAZON_BOOKS : [])];
 
 // ---- The book shelf can be edited on the admin page (sheet 'books'): built-in books can be
 // re-priced, renamed or hidden, and new books can be added.
@@ -1183,7 +1191,7 @@ const applyBooks = (list) => {
   customBookRows = rows.filter((r) => !builtIn.has(r.key));
 };
 const bookHidden = (key) => !!(bookRows[key] && bookRows[key].status === 'hidden');
-const visibleCourseBooks = () => SPECIAL_COURSES_WITH_BOOKS.filter((c) => !bookHidden(c.id));
+const visibleCourseBooks = () => (EXTRA_BOOKS_ENABLED ? SPECIAL_COURSES_WITH_BOOKS.filter((c) => !bookHidden(c.id)) : []);
 const rowToShopBook = (r, base = {}) => ({
   key: r.key,
   series: r.series !== undefined && r.series !== '' ? r.series : base.series || '',
@@ -1443,7 +1451,7 @@ function ImageTile({ src, label, onClick }) {
 // ---------------------------------------------------------------- About Me (light editorial design)
 const ABOUT_PORTRAIT = '/assets/emran-portrait.webp';
 
-const ABOUT_ROLES = [
+const ABOUT_ROLES_ALL = [
   {
     key: 'teacher',
     title: 'Teacher',
@@ -1481,6 +1489,7 @@ const ABOUT_ROLES = [
     border: 'border-[#e3dbf5]'
   }
 ];
+const ABOUT_ROLES = ABOUT_ROLES_ALL.filter((r) => BOOKS_ENABLED || r.key !== 'author');
 
 const ABOUT_FACTS = [
   { Icon: GraduationCap, label: 'Education', value: 'M.Sc. & B.Sc. (Hons) in Mathematics, Jahangirnagar University' },
@@ -1542,13 +1551,18 @@ function AboutPage({ onOpenRole, onOpenCv }) {
             </h2>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-lg text-[#4a5875] sm:text-xl">
               <span>Teacher</span><span className="text-[#9aa5bb]">•</span>
-              <span>Researcher</span><span className="text-[#9aa5bb]">•</span>
-              <span>Author</span>
+              <span>Researcher</span>
+              {BOOKS_ENABLED && (
+                <>
+                  <span className="text-[#9aa5bb]">•</span>
+                  <span>Author</span>
+                </>
+              )}
             </div>
             <p className="max-w-xl text-[15px] leading-relaxed text-[#33405a]">
-              I am a passionate educator, researcher and writer, dedicated to making mathematics more
+              I am a passionate {BOOKS_ENABLED ? 'educator, researcher and writer,' : 'educator and researcher'} dedicated to making mathematics more
               accessible, meaningful and useful in the real world. I teach at Hamdard Public College,
-              Dhaka, and through teaching, research and writing I aim to contribute to a better
+              Dhaka, and through {BOOKS_ENABLED ? 'teaching, research and writing' : 'teaching and research'} I aim to contribute to a better
               understanding of mathematics and its role in solving important problems.
             </p>
             <div className="pt-1 text-[#1d2a44]">
@@ -1587,7 +1601,7 @@ function AboutPage({ onOpenRole, onOpenCv }) {
 
       {/* ROLE CARDS */}
       <div className="mx-auto max-w-[1200px] px-5 py-12 sm:px-8">
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+        <div className={`grid grid-cols-1 gap-5 ${ABOUT_ROLES.length > 2 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
           {ABOUT_ROLES.map((r) => (
             <button
               key={r.key}
@@ -1853,7 +1867,7 @@ function AboutResearcherPage({ openSubPage }) {
             <div className="mt-2 font-semibold text-[#14213d]">Improved Nearest Neighbour Algorithm for TSP</div>
             <div className="mt-1 text-sm text-[#5b6882]">IJSRCSEIT & IJMTT</div>
           </div>
-          {CV_CREDENTIALS.books.slice(0, 2).map((b) => (
+          {BOOKS_ENABLED && CV_CREDENTIALS.books.slice(0, 2).map((b) => (
             <div key={b.title} className="rounded-2xl border border-[#e3e6ee] bg-white p-5">
               <div className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#5d41a8]">MONOGRAPH</div>
               <div className="mt-2 font-semibold text-[#14213d]">{b.title}</div>
@@ -3556,6 +3570,9 @@ const routeInfo = (st) => {
   const make = (o) => ({ path, index: true, children: [], crumbs: [home], ...o, description: clipText(o.description || o.summary) });
   const suffix = ' | Emran Islam';
   const link = (nav, label) => ({ path: navStateToPath(nav), label });
+  // Plain text the static page carries for search engines: [{ h, p?, items? }].
+  const section = (h, items) => (items && items.length ? { h, items } : null);
+  const para = (h, p) => (p ? { h, p } : null);
   const pageLink = (page) => link({ page }, page === 'HSC Bangla Version' ? 'HSC উচ্চতর গণিত (বাংলা ভার্সন)' : page === 'Private Batch' ? 'প্রাইভেট ব্যাচ' : PART3_ACADEMIC_TRACKS[page] ? PART3_ACADEMIC_TRACKS[page].title : page);
 
   if (!st || st.page === 'HOME') return make({ title: HOME_TITLE, heading: 'ইমরান ইসলাম (Emran Islam) — গণিতের প্রভাষক, ঢাকা', summary: HOME_DESCRIPTION, crumbs: [] });
@@ -3570,7 +3587,7 @@ const routeInfo = (st) => {
       return make({
         title: `${course.courseTitle} মাস্টার কোর্স — HSC উচ্চতর গণিত${suffix}`,
         heading: `${course.courseTitle} (${course.courseEng})`,
-        summary: `${course.courseEng} — ${course.chaptersIncluded}। ${course.liveSchedule}। কোর্স ফি ${course.priceBdt}। বই: ${course.bookTitle}।`,
+        summary: `${course.courseEng} — ${course.chaptersIncluded}। ${course.liveSchedule}। কোর্স ফি ${course.priceBdt}।`,
         crumbs: [home, parentLink],
         children: course.syllabusChapters.map((ch) => {
           const pk = paperKeyOfChapter(ch.chId);
@@ -3585,11 +3602,18 @@ const routeInfo = (st) => {
       return make({
         title: `${ch.title} (${ch.eng}) — ${paper.title} ${ch.num}${suffix}`,
         heading: `${paper.title} — ${ch.num}: ${ch.title}`,
-        summary: `${paper.title}, ${ch.num} "${ch.title}" (${ch.eng}): ধাপে ধাপে লেকচার, সেলফ টেস্ট ও MCQ কুইজ।${chapterNotes(ch.id) ? ` এই অধ্যায়ে যা শিখবেন: ${chapterNotes(ch.id).join('; ')}।` : ''}`,
+        summary: `${paper.title}, ${ch.num} "${ch.title}" (${ch.eng}): ধাপে ধাপে লেকচার, সেলফ টেস্ট ও MCQ কুইজ।`,
         description: chapterNotes(ch.id)
           ? `${paper.title} ${ch.num}: ${ch.title} — ${chapterNotes(ch.id).slice(0, 3).join('; ')}।`
           : `${paper.title} ${ch.num}: ${ch.title} (${ch.eng}) — ধাপে ধাপে লেকচার, সেলফ টেস্ট ও MCQ কুইজ।`,
-        crumbs: [home, parentLink, link({ page: parent, options: { bvPaperKey: paper.id } }, paper.title)]
+        crumbs: [home, parentLink, link({ page: parent, options: { bvPaperKey: paper.id } }, paper.title)],
+        body: [
+          section('এই অধ্যায়ে যা শিখবেন', chapterNotes(ch.id)),
+          para('অধ্যায় পরিচিতি', `${paper.title}, ${ch.num}: ${ch.title} (${ch.eng})। প্রতিটি লেকচারের সাথে ক্লাস নোট (PDF), ভিডিও লেকচার ও সেলফ টেস্ট থাকে, আর অধ্যায় শেষে MCQ কুইজ দিয়ে নিজেকে যাচাই করা যায়।`)
+        ].filter(Boolean),
+        children: paper.chapters
+          .filter((x) => x.id !== ch.id)
+          .map((x) => link({ page: 'COURSE', course: { kind: 'bvChapter', paperKey: paper.id, chapterId: x.id, parent } }, `${x.num}: ${x.title}`))
       });
     }
     if (c.kind === 'track' || c.kind === 'trackChapter') {
@@ -3612,6 +3636,10 @@ const routeInfo = (st) => {
           heading: modName,
           summary: `${modName}: ${mod.sub}. অধ্যায়: ${mod.chapters.map((x) => x.title).join(', ')}।`,
           crumbs: [home, parentLink, ...univCrumb],
+          body: [
+            para(`${modName} সম্পর্কে`, mod.sub),
+            section('অধ্যায় ও বিষয় সমূহ', mod.chapters.map((x) => `${x.num} — ${x.title}${x.eng ? ` (${x.eng})` : ''}`))
+          ].filter(Boolean),
           children: mod.chapters.map((ch, i) => link({ page: 'COURSE', course: { kind: 'trackChapter', trackId: c.trackId, moduleIdx: c.moduleIdx, chapterIdx: i, parent } }, `${ch.num} — ${ch.title}`))
         });
       }
@@ -3620,15 +3648,24 @@ const routeInfo = (st) => {
       return make({
         title: `${ch.title} (${ch.eng}) — ${modName}${suffix}`,
         heading: `${modName} — ${ch.num}: ${ch.title}`,
-        summary: ch.topics
-          ? `${modName}, ${ch.num}: ${ch.title}. Topics: ${ch.topics.join('; ')}.`
-          : `${ch.title}: ${ch.eng}. ${modName} (${track.id}) এর লেকচার, নোট ও সেলফ টেস্ট।${chapterNotes(ch.id) ? ` What you will learn: ${chapterNotes(ch.id).join('; ')}.` : ''}`,
+        summary: `${modName}, ${ch.num}: ${ch.title}${ch.eng ? ` (${ch.eng})` : ''} — লেকচার, নোট ও সেলফ টেস্ট।`,
         description: ch.topics
           ? `${modName} — ${ch.title}: ${ch.topics.join(', ')}.`
           : chapterNotes(ch.id)
           ? `${ch.title} — ${modName}: ${chapterNotes(ch.id).slice(0, 3).join('; ')}. First lecture free.`
           : `${ch.title} (${ch.eng}) — ${modName}: লেকচার, নোট ও সেলফ টেস্ট।`,
-        crumbs: [home, parentLink, ...univCrumb, modLink]
+        crumbs: [home, parentLink, ...univCrumb, modLink],
+        body: [
+          section('এই অধ্যায়ের বিষয়', ch.topics || chapterNotes(ch.id)),
+          section(
+            'লেকচারের তালিকা',
+            (ch.topics || mod.lectureBlueprint || []).map((t, i) => `লেকচার ${i + 1}: ${ch.title} — ${t}`)
+          )
+        ].filter(Boolean),
+        children: mod.chapters
+          .map((x, i) => ({ x, i }))
+          .filter(({ i }) => i !== c.chapterIdx)
+          .map(({ x, i }) => link({ page: 'COURSE', course: { kind: 'trackChapter', trackId: c.trackId, moduleIdx: c.moduleIdx, chapterIdx: i, parent } }, `${x.num} — ${x.title}`))
       });
     }
     if (c.kind === 'about') {
@@ -3655,13 +3692,22 @@ const routeInfo = (st) => {
         heading: paper.title,
         summary: `${paper.title}: ${paper.chapters.map((c) => c.title).join(', ')}। প্রতিটি অধ্যায়ে ধারাবাহিক লেকচার, সেলফ টেস্ট ও MCQ কুইজ।`,
         crumbs: [home, pageLink(page)],
+        body: [
+          section(
+            'অধ্যায় ও মূল বিষয়',
+            paper.chapters.map((x) => {
+              const n = chapterNotes(x.id);
+              return `${x.num}: ${x.title} (${x.eng})${n ? ` — ${n.slice(0, 2).join('; ')}` : ''}`;
+            })
+          )
+        ].filter(Boolean),
         children: paper.chapters.map((ch) => link({ page: 'COURSE', course: { kind: 'bvChapter', paperKey: paper.id, chapterId: ch.id, parent: page } }, `${ch.num}: ${ch.title}`))
       });
     }
     return make({
       title: `HSC উচ্চতর গণিত (বাংলা ভার্সন) — ১ম ও ২য় পত্র, স্পেশাল কোর্স${suffix}`,
       heading: 'HSC উচ্চতর গণিত — বাংলা ভার্সন',
-      summary: 'উচ্চতর গণিত ১ম ও ২য় পত্রের সব অধ্যায় — লেকচার, সেলফ টেস্ট ও MCQ কুইজসহ। লেখকের বই ও PDF কপি।',
+      summary: 'উচ্চতর গণিত ১ম ও ২য় পত্রের সব অধ্যায় — লেকচার, সেলফ টেস্ট ও MCQ কুইজসহ।',
       children: Object.values(HSC_BV_PAPERS).map((p) => link({ page, options: { bvPaperKey: p.id } }, `${p.title}ের অধ্যায় সমূহ`))
     });
   }
@@ -3676,6 +3722,7 @@ const routeInfo = (st) => {
         heading: u.full,
         summary: `${u.full} ভর্তি পরীক্ষার গণিত প্রস্তুতি: অধ্যায় ভিত্তিক ক্লাস ও মডেল টেস্ট।`,
         crumbs: [home, pageLink(page)],
+        body: [section('এই বিশ্ববিদ্যালয়ের প্রস্তুতির অংশ', sections.map(({ m }) => `${m.cardLabel}${m.sub ? ` — ${m.sub}` : ''}: ${m.chapters.map((x) => x.title).join(', ')}`))].filter(Boolean),
         children: sections.map(({ m, i }) => link({ page: 'COURSE', course: { kind: 'track', trackId: page, moduleIdx: i, parent: page } }, `${u.name} — ${m.cardLabel}`))
       });
     }
@@ -3697,6 +3744,7 @@ const routeInfo = (st) => {
         heading: `B.Sc. (Honours) Mathematics — ${y.name}`,
         summary: `${y.full}: ${courses.map(({ m }) => `${m.courseCode} ${m.name}`).join(', ')}।`,
         crumbs: [home, pageLink(page)],
+        body: [section(`${y.name}র কোর্স সমূহ`, courses.map(({ m }) => `${m.courseCode} ${m.name}${m.sub ? ` — ${m.sub}` : ''}`))].filter(Boolean),
         children: courses.map(({ m, i }) => link({ page: 'COURSE', course: { kind: 'track', trackId: page, moduleIdx: i, parent: page } }, `${m.courseCode}: ${m.name}`))
       });
     }
@@ -3713,6 +3761,7 @@ const routeInfo = (st) => {
       title: `${track.title}${suffix}`,
       heading: track.title,
       summary: `${track.subtitle} ${track.modules.map((m) => m.name).join('; ')}।`,
+      body: [section('এই অংশের কোর্স ও বিষয়', track.modules.map((m) => `${m.courseCode ? `${m.courseCode} ` : ''}${m.name}${m.sub ? ` — ${m.sub}` : ''}`))].filter(Boolean),
       children: track.modules.map((m, i) => link({ page: 'COURSE', course: { kind: 'track', trackId: page, moduleIdx: i, parent: page } }, m.name))
     });
   }
@@ -3720,7 +3769,8 @@ const routeInfo = (st) => {
     if (o.researchCardId) {
       const card = RESEARCH_SHOWCASE_CARDS.find((x) => x.id === o.researchCardId);
       if (!card) return null;
-      return make({ title: `${card.title} — Research${suffix}`, heading: card.title, summary: card.sub, crumbs: [home, link({ page }, 'Research & Papers')] });
+      // Every research card opens the same research page with one card unfolded, so search engines should treat /research/ as the one page.
+      return make({ title: `${card.title} — Research${suffix}`, heading: card.title, summary: card.sub, crumbs: [home, link({ page }, 'Research & Papers')], canonical: navStateToPath({ page }) });
     }
     return make({
       title: `Research, Papers & Thesis Consultation — Emran Islam${suffix.replace(' | Emran Islam', '')}`,
@@ -3731,9 +3781,9 @@ const routeInfo = (st) => {
   }
   if (page === 'About Me') {
     return make({
-      title: `About Emran Islam — Teacher, Researcher & Author${suffix.replace(' | Emran Islam', '')}`,
+      title: `About Emran Islam — Teacher${BOOKS_ENABLED ? ', Researcher & Author' : ' & Researcher'}${suffix.replace(' | Emran Islam', '')}`,
       heading: 'About Emran Islam',
-      summary: 'ইমরান ইসলাম: গণিতের শিক্ষক, গবেষক ও লেখক। Lecturer in Mathematics, Hamdard Public College, Dhaka; M.Sc. and B.Sc. (Hons) from Jahangirnagar University.',
+      summary: `ইমরান ইসলাম: গণিতের শিক্ষক${BOOKS_ENABLED ? ', গবেষক ও লেখক' : ' ও গবেষক'}। Lecturer in Mathematics, Hamdard Public College, Dhaka; M.Sc. and B.Sc. (Hons) from Jahangirnagar University.`,
       children: ABOUT_ROLES.map((r) => link({ page: 'COURSE', course: { kind: 'about', role: r.key, parent: page } }, r.title))
     });
   }
@@ -5103,7 +5153,7 @@ export default function App() {
                 </span>
               </div>
               <p className="text-xs text-slate-400">
-                Lecturer in Mathematics<span className="hidden sm:inline"> (Hamdard Public College, Dhaka) • Optimization & ML Researcher • Author</span>
+                Lecturer in Mathematics<span className="hidden sm:inline"> (Hamdard Public College, Dhaka) • Optimization & ML Researcher{BOOKS_ENABLED ? ' • Author' : ''}</span>
               </p>
             </div>
           </div>
@@ -5192,12 +5242,14 @@ export default function App() {
             >
               🔬 Research
             </button>
+            {BOOKS_ENABLED && (
             <button
               onClick={() => setBookModalOpen(true)}
               className="px-3 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 transition"
             >
               📚 বইসমূহ
             </button>
+            )}
             <button
               onClick={() => openSubPage('About Me')}
               className={`px-3 py-2 rounded-xl text-xs font-bold transition ${
@@ -5308,7 +5360,9 @@ export default function App() {
                 </div>
                 <div className="flex flex-wrap gap-x-6 gap-y-2 pt-1 text-xs text-slate-400 sm:text-sm">
                   <span><b className="text-base font-black text-white sm:text-lg">৮+</b> বছর কলেজে শিক্ষকতা</span>
-                  <span><b className="text-base font-black text-white sm:text-lg">{toBnDigits(SPECIAL_COURSES_WITH_BOOKS.length + CV_SHOP_BOOKS.length)}</b>টি বইয়ের লেখক</span>
+                  {BOOKS_ENABLED && (
+                  <span><b className="text-base font-black text-white sm:text-lg">{toBnDigits((EXTRA_BOOKS_ENABLED ? SPECIAL_COURSES_WITH_BOOKS.length : 0) + CV_SHOP_BOOKS.length)}</b>টি বইয়ের লেখক</span>
+                  )}
                   <span><b className="text-base font-black text-white sm:text-lg">M.Sc.</b> জাহাঙ্গীরনগর বিশ্ববিদ্যালয়</span>
                 </div>
               </div>
@@ -5379,6 +5433,7 @@ export default function App() {
           <DailyQuestion />
 
           {/* BOOK SHELF */}
+          {BOOKS_ENABLED && (
           <div id="home-books" className="rounded-[30px] bg-gradient-to-b from-slate-900/90 to-slate-950 border border-amber-500/30 p-5 sm:p-7 space-y-5 shadow-xl">
             <div className="flex items-center justify-between gap-3">
               <h3 className="text-xl sm:text-2xl font-extrabold text-white flex items-center gap-2">
@@ -5401,6 +5456,7 @@ export default function App() {
               ))}
             </div>
           </div>
+          )}
 
           <ProofSection />
           <FaqSection />
@@ -5519,6 +5575,7 @@ export default function App() {
               </div>
 
               {/* Authored books (shop style) */}
+              {BOOKS_ENABLED && (
               <div id="special-courses-row" className="relative space-y-3 pt-6 border-t border-slate-800/90">
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-sm font-extrabold text-white flex items-center gap-2">
@@ -5534,6 +5591,7 @@ export default function App() {
                   ))}
                 </div>
               </div>
+              )}
             </>
           )}
         </div>
@@ -5824,14 +5882,14 @@ export default function App() {
                       >
                         Enroll Now ({activeSpecialCourse.priceBdt})
                       </button>
-                    ) : (
+                    ) : EXTRA_BOOKS_ENABLED ? (
                       <button
                         onClick={() => setSelectedSpecialCourseModal(activeSpecialCourse)}
                         className="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-[11px] font-bold border border-slate-700"
                       >
                         📖 কোর্সের বই দেখুন
                       </button>
-                    )}
+                    ) : null}
                   </div>
                 </div>
               </div>
@@ -6027,6 +6085,7 @@ export default function App() {
               </div>
             </div>
 
+          {EXTRA_BOOKS_ENABLED && (
           <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 border border-slate-800 p-5 sm:p-7 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
             <div className="sm:col-span-4 lg:col-span-3 group max-w-[220px] w-full mx-auto">
               <BookCover book={courseBookToShop(activeSpecialCourse)} large />
@@ -6051,6 +6110,7 @@ export default function App() {
               </div>
             </div>
           </div>
+          )}
         </main>
       )}
 
@@ -7000,7 +7060,7 @@ export default function App() {
       })()}
 
       {/* SPECIAL COURSE & FEATURED BOOK MODAL */}
-      {selectedSpecialCourseModal && (
+      {BOOKS_ENABLED && selectedSpecialCourseModal && (
         <div
           onClick={() => setSelectedSpecialCourseModal(null)}
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4"
@@ -7064,7 +7124,7 @@ export default function App() {
       <FloatingContact onAsk={() => askQuestion()} />
 
       {/* AUTHORED BOOKS MODAL (shop style) */}
-      {bookModalOpen && (
+      {BOOKS_ENABLED && bookModalOpen && (
         <div
           onClick={() => setBookModalOpen(false)}
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4"
@@ -7251,7 +7311,7 @@ export default function App() {
                     </a>
                   </li>
                 ))}
-                {col.title === 'আরও' && (
+                {BOOKS_ENABLED && col.title === 'আরও' && (
                   <li>
                     <button type="button" onClick={() => setBookModalOpen(true)} className="text-sm text-slate-400 transition hover:text-teal-300">
                       বইসমূহ
@@ -7299,6 +7359,8 @@ export default function App() {
 
 // Shared with the lazily loaded admin panel (src/Admin.jsx).
 export {
+  BOOKS_ENABLED,
+  EXTRA_BOOKS_ENABLED,
   BOOK_GRADS,
   BV_LECTURES,
   BookCover,
